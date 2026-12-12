@@ -248,7 +248,7 @@
     },
     {
      "q": "How long does an AI project take?",
-     "a": "<p>It depends on scope, so there is no standard timeline. Work is staged so you see results early: a readiness review or a pilot on a narrow slice first (for example a few document types, one language, or selected cameras), measured on your own data, then a production rollout once the pilot meets the agreed accuracy and cost targets.</p>"
+     "a": "<p>Fast. Typical ranges for a focused first scope: an AI readiness review in 3–5 working days, a chatbot or document pilot in 1–2 weeks, a production RAG system in 2–4 weeks, a website in 1–2 weeks and a web app in 2–4 weeks. Work is staged so you see results early: a pilot on a narrow slice first, measured on your own data, then a production rollout once it meets the agreed accuracy and cost targets. Each <a href=\"/services/\">service page</a> lists its typical timeline.</p>"
     },
     {
      "q": "How do I know if my business is ready for AI, and where should I start?",

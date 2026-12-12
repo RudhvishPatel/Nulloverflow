@@ -6,12 +6,19 @@ import json, os, html, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from posts import POSTS
 from scenes import S as SCENE
-from svcdetail import D as SVCD, WEB, ASK, STAGED
+from seo_overrides import LAB as LAB_SEO, POST as POST_SEO
+from svcdetail import D as SVCD, WEB, NEW_SVCS, ASK, STAGED, WEEKS
 import datetime, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.load(open(ROOT / "_build" / "content.json"))
 EMAIL = "contact@null-overflow.com"
+CSSV = 5
+SAMEAS = ["https://www.linkedin.com/in/rudhvish-patel","https://x.com/RudhvishP","https://github.com/RudhvishPatel"]
+ADDRESSES = [
+ dict(label="Chicago, USA", street="220 N Green St", city="Chicago", region="IL", zip="60607", country="US"),
+ dict(label="Ahmedabad, India", street="501, Solitaire Building, opp. Meghdoot Petrol Pump, Shahibag", city="Ahmedabad", region="Gujarat", zip="380004", country="IN"),
+]
 SITE = "https://null-overflow.com"
 YEAR = 2026
 e = html.escape
@@ -67,6 +74,15 @@ PROJECTS = [
  dict(slug="lintel", n="05", title="Lintel", kind="Property management software",
       blurb="Rent, repairs and residents in one place, with an AI copilot that drafts the follow-ups.",
       img="lintel2", mobile=False, url="lintel.null-overflow.com", tint="t-navy", stack=["Next.js","Postgres","AI copilot"]),
+ dict(slug="indian-food-solutions", n="06", title="Indian Food Solutions", kind="Food safety consultancy website & digital marketing",
+      blurb="A redesigned website for a food safety consultancy in Ahmedabad serving kitchens, canteens and food businesses across Gujarat, with SEO and social media campaigns to bring in leads.",
+      img="ifs", mobile=False, url="indianfoodsolutions.com", tint="t-lime", stack=["Website redesign","SEO","Social media","Lead capture"]),
+ dict(slug="infotrex", n="07", title="Infotrex Services", kind="Inspection & audit website redesign",
+      blurb="A redesign of the Infotrex Services website for an inspection and audit company, built around verifiable inspection records.",
+      img="infotrex", mobile=False, url="infotrex-preview.pages.dev", tint="t-sage", stack=["Redesign","Static site","Cloudflare Pages"]),
+ dict(slug="dhvani", n="08", title="Dhvani Computer Classes", kind="Coding & AI training institute website",
+      blurb="A website for a coding and AI training institute in Ahmedabad.",
+      img="dhvani", mobile=False, url="dhvani-computer-classes.pages.dev", tint="t-green", stack=["Website","Static site","Cloudflare Pages"]),
 ]
 SYSTEMS = [
  dict(n="01", org="IAP · GenAI / SAP · 2025–", title="Commercial Intelligence OS", p="Eight AI modules for an SAP consulting sales team, from account dossiers and meeting automation to a daily brief. Billing NLP runs in production inside SAP Joule workflows.", tags=["Claude","Bedrock","SAP","Python","M365"], ico="ent"),
@@ -95,12 +111,12 @@ GROUPS = [
  ("Automation","Remove repetitive work between the tools you already use.","svc-auto",["n8n","workflow-automation","documents"]),
  ("Vision & security","Cameras and signals turned into alerts people act on.","svc-vision",["theft-detection","cv-ocr","anomaly"]),
  ("Data & ML","Models and pipelines that hold up under real traffic.","svc-data",["ml-engineering","data-platforms","recs-forecasting"]),
- ("Research & hardening","Evidence before you build, and attacks before someone else runs them.","svc-research",["applied-research","llm-security","ai-readiness"]),
- ("Websites & apps","Fast, findable websites and the web apps behind them.","shop",["web-apps"]),
+ ("Research, hardening & training","Evidence before you build, attacks before someone else runs them, and teams that know how it works.","svc-research",["applied-research","llm-security","ai-readiness","training-workshops"]),
+ ("Web, mobile, cloud & growth","Websites, apps and the cloud they run on, plus the search and marketing that bring people in.","shop",["web-apps","mobile-apps","cloud-devops","digital-marketing-seo"]),
 ]
-SVC = {s["id"]: s for s in DATA["services"] + [WEB]}
+SVC = {s["id"]: s for s in DATA["services"] + [WEB] + NEW_SVCS}
 NSVC = sum(len(g[3]) for g in GROUPS)
-WORDS = {5:"Five",6:"Six",15:"Fifteen",16:"Sixteen"}
+WORDS = {5:"Five",6:"Six",15:"Fifteen",16:"Sixteen",19:"Nineteen",20:"Twenty"}
 AUD = [
  ("shop","Local businesses","A fast, findable website and the small automations that save the owner an hour a day.",None,None),
  ("food","Restaurants & retail","Menus, pickup ordering, catering requests and local search that brings people in.",None,None),
@@ -118,25 +134,28 @@ STEPS = [
  ("Pilot, then build","A narrow slice first, measured on your own data. Production rollout only once the pilot hits the agreed accuracy and cost."),
  ("Launch & watch","Monitoring that pages a person, drift and cost tracking, retraining loops, and regression tests so quality doesn't slide."),
 ]
+CLIENTS = (ROOT/"_build"/"clients_block.html").read_text(encoding="utf-8")
 NOTES = [(p["date"],p["slug"],p["title"],p["dek"]) for p in POSTS[:3]]
-CREDS = ["MS CS (AI) · DePaul","AWS AI Practitioner","AWS Cloud","CompTIA Security+","IEEE eScience 2025"]
+CREDS = ["MS CS (AI) · DePaul","AWS AI Practitioner","AWS Cloud Practitioner","CompTIA Security+","IEEE eScience 2025"]
 
 SYSICO = {"ent":SCENE["ent"],"chart":SCENE["svc-data"],"chat":SCENE["svc-ai"],"flow":SCENE["svc-auto"],"eye":SCENE["svc-vision"]}
 
 # ---------------------------------------------------------------- chrome
 ORG = {"@type":"Organization","@id":SITE+"/#org","name":"Null Overflow","url":SITE+"/","email":EMAIL,
-       "logo":SITE+"/icon-512.png","founder":{"@id":SITE+"/#rudhvish"},
+       "logo":SITE+"/icon-512.png","founder":{"@id":SITE+"/about/#rudhvish"},"sameAs":SAMEAS,
+       "address":[{"@type":"PostalAddress","streetAddress":a["street"],"addressLocality":a["city"],"addressRegion":a["region"],"postalCode":a["zip"],"addressCountry":a["country"]} for a in ADDRESSES],
        "description":"AI/ML studio: web and app development, AI integration, machine learning and data analysis."}
+PERSON = {"@type":"Person","@id":SITE+"/about/#rudhvish","name":"Rudhvish Patel","url":SITE+"/about/","jobTitle":"AI/ML Engineer (Technical Lead)","worksFor":{"@id":SITE+"/#org"},"sameAs":SAMEAS}
 WEBSITE = {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"Null Overflow","publisher":{"@id":SITE+"/#org"}}
 
 def crumbs_ld(crumbs):
     return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":SITE+u} for i,(n,u) in enumerate(crumbs)]}
 
 def ld_script(path, crumbs=None, items=()):
-    g = [ORG, WEBSITE] + ([crumbs_ld(crumbs)] if crumbs else []) + list(items)
+    g = [ORG, WEBSITE, PERSON] + ([crumbs_ld(crumbs)] if crumbs else []) + list(items)
     return '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@graph":g}) + '</script>'
 
-def head(title, desc, path, extra="", crumbs=None, items=()):
+def head(title, desc, path, extra="", crumbs=None, items=(), ogtype="website"):
     url = SITE + path
     extra = ld_script(path, crumbs, items) + "\n" + extra
     return f'''<!doctype html>
@@ -148,13 +167,14 @@ def head(title, desc, path, extra="", crumbs=None, items=()):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#DCE87A">
-<meta property="og:site_name" content="Null Overflow"><meta property="og:type" content="website">
+<meta property="og:site_name" content="Null Overflow"><meta property="og:type" content="{ogtype}"><meta property="og:locale" content="en_US">
 <meta property="og:url" content="{url}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{SITE}/og-image.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}">
+<meta property="og:image" content="{SITE}/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Null Overflow, AI and ML studio">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITE}/og-image.png">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-v2-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png"><link rel="manifest" href="/site.webmanifest?v=2">
 <link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v={CSSV}">
 <script>document.documentElement.className='js'</script>
 {extra}
 </head>
@@ -200,6 +220,7 @@ def footer():
    <a class="logo" href="/">{WORD}</a>
    <div>AI/ML studio: production AI, apps and websites.<br>Led by Rudhvish Patel.</div>
    <div><a href="mailto:{EMAIL}">{EMAIL}</a><br>Inquiry only · scope set per project</div>
+   <address style="font-style:normal">{"<br>".join(f'<strong>{e(a["label"])}</strong><br>{e(a["street"])}, {e(a["city"])}, {e(a["region"])} {e(a["zip"])}' for a in ADDRESSES)}</address>
   </div>
   <nav aria-label="Footer">{links}</nav>
   <p class="copy">© {YEAR} Null Overflow</p>
@@ -294,7 +315,6 @@ HERO_ILL = '''<div class="hero-ill" aria-hidden="true">
 def page_home():
     title = "Null Overflow: Web & App Development, AI, ML & Data Analysis"
     desc = "Null Overflow builds websites and web apps, integrates AI chatbots, RAG and agents into your business, and ships machine learning and data analysis on AWS."
-    PERSON = {"@type":"Person","@id":SITE+"/#rudhvish","name":"Rudhvish Patel","jobTitle":"AI/ML Engineer (Technical Lead)","alumniOf":"DePaul University","worksFor":{"@id":SITE+"/#org"},"url":SITE+"/about/"}
     extra = ""
     yogi = PROJECTS[0]
     work = []
@@ -308,7 +328,7 @@ def page_home():
     faq_all = [it for g in DATA["faq"] for it in g["items"]]
     pick = [0,1,4,5,8,14,16,17]
     faqs = "".join(faq_item(i+1, faq_all[k]["q"], faq_all[k]["a"], i==0) for i,k in enumerate(pick) if k < len(faq_all))
-    return head(title, desc, "/", extra, items=[PERSON]) + header() + f'''
+    return head(title, desc, "/", extra) + header() + f'''
 <section class="hero" data-hdr>
  <div class="wrap">
   <p class="eyebrow">AI/ML engineering, apps &amp; websites / Led by Rudhvish Patel</p>
@@ -335,7 +355,7 @@ def page_home():
     <div class="row"><span>Website + field-service CRM</span><span class="arr">{ARROW}</span></div></div>
   </a>
   <div class="feat-cap"><span>Yogi Heating &amp; Cooling / HVAC, Chicago suburbs</span><a href="#work">Explore the work {DOWN}</a></div>
- </div>
+{CLIENTS} </div>
 </section>
 
 <section class="band" aria-label="From data to a watched production system">
@@ -389,8 +409,8 @@ def page_home():
   <div class="rv">
    <p class="eyebrow">Meet Rudhvish</p>
    <h2 class="h2" id="meet-h" style="margin-top:20px">The person<span class="serif">behind it.</span></h2>
-   <p>I'm an AI/ML Engineer and Technical Lead with an MS in Computer Science (AI) from DePaul. By day I build GenAI inside SAP workflows; Null Overflow is where I take on production AI, apps and websites end to end.</p>
-   <p>My work spans RAG and agents, ML platforms on AWS, computer vision, and research published at IEEE eScience 2025.</p>
+   <p>I'm an AI/ML Engineer and Technical Lead at IAP in Schaumburg, IL, with an MS in Computer Science (AI) from DePaul. By day I build autonomous SAP Joule agents, a private on-premise LLM platform and AI sales automation; Null Overflow is where I take on production AI, apps and websites end to end.</p>
+   <p>My work spans agents and RAG, ML platforms on AWS, computer vision, and research published at IEEE eScience 2025.</p>
    <div class="creds">{"".join(f"<span>{e(c)}</span>" for c in CREDS)}</div>
    <a class="btn ghost" href="/about/">More about me {ARROW}</a>
   </div>
@@ -479,29 +499,12 @@ def page_lab():
 ''' + cta() + footer()
 
 def page_about():
-    title = "About Rudhvish Patel, AI/ML Engineer · Null Overflow"
-    desc = "Null Overflow is led by Rudhvish Patel, AI/ML Engineer and Technical Lead, DePaul MS in AI, AWS AI Practitioner, CompTIA Security+, IEEE eScience 2025 author."
-    tl = [("2025–","AI/ML Engineer (Technical Lead), IAP","GenAI and analytics for an SAP consultancy: Commercial Intelligence OS, billing NLP inside SAP Joule, SAP Analytics Cloud and Datasphere."),
-          ("2025","IEEE eScience 2025","Ensemble clustering for syndemics with RUSH and DePaul."),
-          ("2024–","Multilingual LLM + recommendations, ReDDDoT","Multilingual generation and ranking for live journeys."),
-          ("2023–","ML lead, Techify Solutions","SageMaker lead scoring with voice follow-up; QA and ML engineering."),
-          ("—","MS Computer Science (AI), DePaul University","Research in multilingual NLP and health data.")]
-    return head(title, desc, "/about/", crumbs=[("Home","/"),("About","/about/")]) + header("/about/") + f'''
-<section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / About</p>
- <h1>Rudhvish<span class="serif">Patel.</span></h1>
- <div class="sub"><p>Founder of Null Overflow. AI/ML Engineer and Technical Lead. I design, build and harden AI systems, apps and websites, and I answer my own email.</p></div></div></section>
-<section class="sec"><div class="wrap founder">
- <figure class="portrait rv" data-photo><img src="/assets/img/rudhvish-formal.webp" width="900" height="1125" alt="Rudhvish Patel" loading="lazy"><figcaption>Rudhvish Patel<span>Founder · AI/ML Engineer</span></figcaption></figure>
- <div class="rv"><p class="eyebrow">Profile</p><h2 class="h2" style="margin:20px 0 32px">Build, ship,<span class="serif">harden.</span></h2>
-  <p>Null Overflow is the studio front for production AI/ML work: LLM and RAG systems, ML engineering on AWS, data platforms, computer vision, applied research and secure automation agents, plus the apps and websites around them.</p>
-  <p>Scope is defined per engagement. This site does not list rates.</p>
-  <div class="creds">{"".join(f"<span>{e(c)}</span>" for c in CREDS)}</div>
-  <a class="btn" href="/contact/">Get in touch {ARROW}</a></div></div></section>
-<section class="sec sand"><div class="wrap two"><div><p class="eyebrow">Track record</p></div>
- <div class="tl rv">{"".join(f'<div><b>{e(y)}</b><div><h3>{e(t)}</h3><p>{e(p)}</p></div></div>' for y,t,p in tl)}</div></div></section>
-<section class="sec"><div class="wrap two"><div><p class="eyebrow">Stack</p></div>
- <div class="stack rv">{"".join(f"<span>{t}</span>" for t in ["Python","PyTorch","TensorFlow","scikit-learn","Hugging Face","LangChain","Claude","Bedrock","SageMaker","Lambda","FastAPI","Next.js","TypeScript","React","Postgres","Prisma","Docker","Spark","Airflow","OpenCV","n8n","SAP","dbt","S3"])}</div></div></section>
-''' + cta() + footer()
+    title = "Rudhvish Patel, AI/ML Engineer and Tech Lead · Null Overflow"
+    desc = "Rudhvish Patel, AI/ML Engineer and Technical Lead at IAP in Schaumburg, IL, and founder of Null Overflow: SAP Joule agents, private LLMs and AI automation."
+    prof = json.load(open(ROOT/"_build"/"about_profile.json")); prof.pop("@context",None)
+    prof["mainEntity"]["sameAs"] = SAMEAS
+    body = (ROOT/"_build"/"about_body.html").read_text(encoding="utf-8")
+    return head(title, desc, "/about/", crumbs=[("Home","/"),("About","/about/")], items=[prof], ogtype="profile") + header("/about/") + "\n" + body + cta() + footer()
 
 def page_faq():
     title = "AI Chatbot, Automation and Cost FAQ · Null Overflow"
@@ -535,6 +538,8 @@ def page_contact():
   <div><b>02</b><div><h3>Data &amp; systems</h3><p>Gmail, a CRM, SAP, PDFs, CCTV, a website: whatever is involved.</p></div></div>
   <div><b>03</b><div><h3>Timeline</h3><p>When you need a first result, and any hard dates.</p></div></div>
  </div></div></section>
+<section class="sec sand"><div class="wrap two"><div><p class="eyebrow">Offices</p></div>
+ <div class="tl rv">{"".join(f'<div><b>{"US" if a["country"]=="US" else "IN"}</b><div><h3>{e(a["label"])}</h3><p>{e(a["street"])}, {e(a["city"])}, {e(a["region"])} {e(a["zip"])}</p></div></div>' for a in ADDRESSES)}</div></div></section>
 ''' + footer()
 
 
@@ -555,7 +560,7 @@ def page_blog():
 
 def page_post(i):
     p = POSTS[i]
-    title = f'{p["title"]} · Null Overflow Lab'
+    title, pdesc = POST_SEO[p["slug"]]
     ld = {"@type":"BlogPosting","headline":p["title"],"description":p["dek"],"datePublished":p["date"],
           "author":{"@type":"Person","name":"Rudhvish Patel","url":SITE+"/about/"},"publisher":{"@id":SITE+"/#org"},
           "mainEntityOfPage":SITE+f'/lab/blog/{p["slug"]}/'}
@@ -563,7 +568,7 @@ def page_post(i):
     lab = next((l for l in LABS if l[0]==p["lab"]), None)
     side = f'<a class="lab" href="/lab/{lab[0]}/" style="margin-top:32px"><div class="shot"><img src="/assets/img/lab{lab[0]}-d.webp" width="1200" height="750" alt="Screenshot of the {e(lab[1])} interactive lab" loading="lazy"><span class="tag"><i></i>Try it</span></div><div class="row"><span class="n">{lab[0]}</span><div><h3>{e(lab[1])}</h3><p>{e(lab[2])}</p></div><span class="play">{ARROW}</span></div></a>' if lab else ""
     nxt = POSTS[(i+1) % len(POSTS)]
-    return head(title, p["dek"], f'/lab/blog/{p["slug"]}/', crumbs=[("Home","/"),("Lab","/lab/"),("Blog","/lab/blog/"),(p["title"],f'/lab/blog/{p["slug"]}/')], items=[ld]) + header("/lab/") + f"""
+    return head(title, pdesc, f'/lab/blog/{p["slug"]}/', crumbs=[("Home","/"),("Lab","/lab/"),("Blog","/lab/blog/"),(p["title"],f'/lab/blog/{p["slug"]}/')], items=[ld], ogtype="article", extra=f'<meta property="article:published_time" content="{p["date"]}">') + header("/lab/") + f"""
 <section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/lab/">Lab</a> / <a href="/lab/blog/">Blog</a></p>
  <h1 class="post-h">{e(p["title"])}</h1>
  <div class="sub"><p>{e(p["dek"])}</p><p class="eyebrow">{fmt_date(p["date"])} · {max(1,round(words/220))} min read · Rudhvish Patel</p></div></div></section>
@@ -646,6 +651,12 @@ def page_lab_game(n):
     headpart = headpart.replace('<meta name="theme-color" content="#050805"/>','<meta name="theme-color" content="#F2F0E7"/>')
     headpart = headpart.replace('href="/favicon.ico"','href="/favicon.ico?v=2"').replace('href="/icon-32.png"','href="/icon-v2-32.png"').replace('href="/apple-touch-icon.png"','href="/apple-touch-icon-v2.png"').replace('href="/site.webmanifest"','href="/site.webmanifest?v=2"')
     headpart += '<link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/lab-shell.css?v=3">\n'
+    lt, ld_ = LAB_SEO[n]
+    headpart = re.sub(r"<title>.*?</title>", "<title>"+e(lt)+"</title>", headpart, flags=re.S)
+    for attr in ('name="description"','property="og:description"','name="twitter:description"'):
+        headpart = re.sub(r'(<meta '+re.escape(attr)+r' content=")[^"]*(")', lambda m: m.group(1)+e(ld_)+m.group(2), headpart)
+    for attr in ('property="og:title"','name="twitter:title"'):
+        headpart = re.sub(r'(<meta '+re.escape(attr)+r' content=")[^"]*(")', lambda m: m.group(1)+e(lt)+m.group(2), headpart)
     headpart += ld_script(f"/lab/{n}/", [("Home","/"),("Lab","/lab/"),(LABS[[l[0] for l in LABS].index(n)][1], f"/lab/{n}/")]) + "\n"
     top = f"""<body>
 <div class="ns ns-top">
@@ -695,7 +706,7 @@ def page_service(sid):
 <section class="sec"><div class="wrap two"><div><p class="eyebrow">How we work</p></div>
  <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">How we work</h2><div class="tl">{steps}</div></div></div></section>
 <section class="sec sand"><div class="wrap two"><div><p class="eyebrow">Typical timeline</p></div>
- <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Typical timeline</h2><div class="tl">{lst(d["timeline"])}<p class="muted" style="margin-top:16px">{e(STAGED)}</p></div></div></div></section>
+ <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:12px">Typical timeline</h2><p style="font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:20px">{e(WEEKS[sid])}</p><div class="tl">{lst(d["timeline"])}<p class="muted" style="margin-top:16px">{e(STAGED)}</p></div></div></div></section>
 <section class="sec"><div class="wrap two"><div><p class="eyebrow">Tech stack</p></div>
  <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Tech stack</h2><div class="stack">{"".join(f"<span>{e(t)}</span>" for t in s["tags"])}</div></div></div></section>
 <section class="sec sand" aria-labelledby="faq-h"><div class="wrap two"><div><p class="eyebrow">FAQ</p></div>
@@ -703,7 +714,7 @@ def page_service(sid):
 <section class="sec"><div class="wrap"><p class="eyebrow" style="margin-bottom:16px">Related services</p><div>{rel}<a class="btn sm" href="/services/">All services {ARROW}</a></div></div></section>
 """ + cta() + footer()
 
-ROBOTS = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
+ROBOTS = f"User-agent: *\nAllow: /\nDisallow: /404/\nDisallow: /404.html\n\nSitemap: {SITE}/sitemap.xml\n"
 
 HTACCESS = r"""# Null Overflow — generated by _build/build.py. Edit there, not here.
 Options -Indexes

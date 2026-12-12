@@ -5,7 +5,7 @@ No invented clients, numbers, results or certifications. Open questions for Rudh
 Each entry: who (list of audiences), timeline (staged, no invented durations), faqs [(q, a)], related (list of /work/ anchors or None),
 seo_title (50-60 chars), seo_desc (140-160 chars)."""
 
-STAGED = "There is no standard timeline; duration is set in the written plan once scope is clear."
+STAGED = "Ranges are typical for a focused first scope; the exact plan is confirmed in writing before work starts."
 
 D = {
 "llm-rag": dict(
@@ -297,7 +297,81 @@ D = {
         "Yes. A chatbot, automated follow-ups or an AI copilot can be built in, such as the copilot in Lintel that drafts follow-ups."),
        ("Can it run on our existing shared hosting or cPanel?",
         "Often, yes. Static sites and PHP apps run well on cPanel; apps that need a long-running server are planned around the host's limits.")]),
+
+"mobile-apps": dict(
+ seo_title="iOS and Android Mobile App Development · Null Overflow",
+ seo_desc="Cross-platform iOS and Android apps from one codebase with Flutter or React Native, a secure back end and API, and app store release handled for you.",
+ who=["Businesses whose customers want to book, order or track from their phone",
+      "Teams that need a field or staff app",
+      "Founders who need one app on both iOS and Android"],
+ timeline=["Agree screens, features and the back end",
+           "Build and test on real devices, reviewed with you each week",
+           "Store submission and release, then handover"],
+ faqs=[("Do we need separate iOS and Android apps?",
+        "Usually not. Flutter or React Native builds both from one codebase, which keeps cost and bugs down."),
+       ("Can you build the back end too?",
+        "Yes. The app ships with its back end, API and admin access, not just the screens."),
+       ("Will you publish it to the App Store and Google Play?",
+        "Yes. Store submission and release are part of the delivery."),
+       ("Can the app use AI features?",
+        "Yes. Chat, document reading or recommendations can be built in, using the same AI services listed on this site.")]),
+
+"cloud-devops": dict(
+ seo_title="Cloud Migration, DevOps and CI/CD Pipelines · Null Overflow",
+ seo_desc="Cloud deployment and migration on AWS, Azure or GCP, with Docker, Kubernetes and CI/CD pipelines, rebuildable infrastructure and cost tracking from day one.",
+ who=["Teams deploying by hand to a single server",
+      "Companies moving to AWS, Azure or GCP",
+      "Anyone surprised by their cloud bill"],
+ timeline=["Review the current setup, deploys and costs",
+           "Containerize and add a CI/CD pipeline",
+           "Migrate or harden, with monitoring and a cost baseline"],
+ faqs=[("Which clouds do you work with?",
+        "AWS, Azure and GCP. Most of the ML work on this site runs on AWS."),
+       ("Can you move our app to the cloud without downtime?",
+        "The migration is planned so the old setup keeps running until the new one is checked, then traffic is switched over."),
+       ("What is CI/CD and do we need it?",
+        "It means every change is built, tested and deployed automatically. If you deploy more than occasionally, it saves time and prevents broken releases."),
+       ("Can you help with shared hosting like cPanel?",
+        "Yes. Static sites and PHP apps are deployed to cPanel, planned around the host's process limits.")]),
+
+"digital-marketing-seo": dict(
+ seo_title="Digital Marketing and SEO for Businesses · Null Overflow",
+ seo_desc="SEO, local search and social media campaigns for businesses, with keyword research, technical fixes, content, analytics and lead tracking reported monthly.",
+ who=["Businesses with a website that gets no visitors",
+      "Local businesses that need to show up in Google and Maps",
+      "Teams that want leads tracked from the first click"],
+ timeline=["Audit the site and research keywords for your market",
+           "Fix technical and on-page SEO, set up analytics and lead tracking",
+           "Run content and social campaigns, reported monthly"],
+ faqs=[("How long does SEO take to show results?",
+        "Technical fixes and tracking are set up in the first weeks. Rankings build over the following months, which is why reports are monthly."),
+       ("Which social platforms do you run campaigns on?",
+        "Instagram, Facebook, LinkedIn and X, chosen by where your customers are."),
+       ("Do you handle local search?",
+        "Yes, including your Google Business Profile and local directories."),
+       ("How will we know if it is working?",
+        "Analytics, Search Console and lead tracking are set up so every lead has a source, and you get a monthly report.")]),
+
+"training-workshops": dict(
+ seo_title="AI and Machine Learning Training Workshops · Null Overflow",
+ seo_desc="Hands-on AI, machine learning, cloud and digital strategy workshops for teams, built around your own tools and examples and the interactive labs on this site.",
+ who=["Teams being asked to adopt AI tools",
+      "Managers who need to judge AI proposals",
+      "Students and staff at training institutes and colleges"],
+ timeline=["Agree the audience, level and topics",
+           "Deliver the workshop on site or online",
+           "Follow-up questions answered after the session"],
+ faqs=[("What topics can a workshop cover?",
+        "Generative AI and prompting, machine learning basics, evaluating AI systems, AI security, cloud and data literacy."),
+       ("Is it hands-on?",
+        "Yes. Sessions use your team's own tools and examples plus the interactive labs on this site, such as gradient descent, attention and prompt security."),
+       ("Can you train non-technical staff?",
+        "Yes. The level is set for the audience, from first-time users to engineers."),
+       ("Online or in person?",
+        "Either. Sessions can run online or on site.")]),
 }
+
+WEEKS = {'llm-rag': 'Pilot in 1–2 weeks; production in 2–4 weeks', 'multilingual-chatbots': 'First language and channel live in 1–2 weeks', 'agents': 'First guarded agent live in 1–3 weeks', 'n8n': 'First workflows live in 3–7 days', 'workflow-automation': 'First automated flow live in 1–2 weeks', 'documents': 'Pilot on your documents in 1–2 weeks', 'theft-detection': 'Camera pilot running in 1–2 weeks', 'cv-ocr': 'Working model and service in 2–4 weeks', 'anomaly': 'Scoring service and review queue in 2–4 weeks', 'ml-engineering': 'Model in production in 1–3 weeks', 'data-platforms': 'First trusted pipelines in 2–3 weeks', 'recs-forecasting': 'Offline model in 2–3 weeks; live A/B test after', 'applied-research': 'Study and prototype in 4–8 weeks', 'llm-security': 'Test and findings report in 1–2 weeks', 'ai-readiness': 'Written plan in 3–5 working days', 'web-apps': 'Website live in 1–2 weeks; web app in 2–4 weeks', 'mobile-apps': 'First release in 3–6 weeks', 'cloud-devops': 'Pipeline or migration in 1–2 weeks', 'digital-marketing-seo': 'SEO and campaigns set up in 1–2 weeks, then monthly', 'training-workshops': 'Workshops of 1–3 days, scheduled within a week'}
 
 # New service entry (not in content.json): websites and web apps.
 WEB = dict(id="web-apps", title="Websites & web apps",
@@ -306,11 +380,29 @@ WEB = dict(id="web-apps", title="Websites & web apps",
   deliverable="A live website or web app on your domain, with the content, structured data and handover you need to run it.",
   tags=["Next.js","React","TypeScript","Node.js","Laravel","Postgres"])
 
+NEW_SVCS = [
+ dict(id="mobile-apps", title="Mobile apps",
+  problem="Customers and staff expect an app on their phone, but building separate iOS and Android apps doubles the cost and the bugs.",
+  approach="Cross-platform apps (Flutter or React Native) with one codebase for iOS and Android, a secure back end and API, and store release handled for you.",
+  deliverable="An iOS and Android app published to the stores, with its back end, admin access and a handover.",
+  tags=["Flutter","React Native","iOS","Android","Node.js","Firebase"]),
+ dict(id="cloud-devops", title="Cloud & DevOps",
+  problem="Apps run on hand-configured servers, deploys are manual, and nobody knows what the cloud bill is paying for.",
+  approach="Deploy and migrate on AWS, Azure or GCP with containers, infrastructure you can rebuild, CI/CD pipelines and cost tracking from day one.",
+  deliverable="Automated build-and-deploy pipelines, a documented cloud setup and a cost baseline you can watch.",
+  tags=["AWS","Azure","GCP","Docker","Kubernetes","GitHub Actions"]),
+ dict(id="digital-marketing-seo", title="Digital marketing & SEO",
+  problem="A good website still gets no visitors when search engines and the right audiences never see it.",
+  approach="Keyword research for your market, on-page and technical SEO, local search, and campaigns on Instagram, Facebook, LinkedIn and X, with tracking so every lead has a source.",
+  deliverable="An optimized site, a content and campaign calendar, analytics and lead tracking, and monthly reports.",
+  tags=["SEO","Google Search Console","Google Analytics","Meta Ads","LinkedIn","Local SEO"]),
+ dict(id="training-workshops", title="AI & tech training workshops",
+  problem="Teams are told to use AI and the cloud but never shown how they work or where they fail.",
+  approach="Hands-on workshops on AI, machine learning, cloud and digital strategy, built around your team's own tools and examples, using the interactive labs on this site.",
+  deliverable="A workshop for your team with exercises, take-home material and follow-up questions answered.",
+  tags=["Generative AI","Machine learning","Prompting","AWS","Data literacy","Live labs"]),
+]
+
 # Open questions for Rudhvish. Never rendered on the site.
 ASK = [
- "Typical durations: do you want to publish week ranges per service (e.g. readiness review, pilot, website build)? The site currently says there is no standard timeline, so no durations were added.",
- "Business address: your company doc lists Chicago (220 N Green St) and Ahmedabad (Shahibag) addresses. Should either appear on the site and in Organization structured data?",
- "Social profiles: add LinkedIn (linkedin.com/in/rudhvish-patel-ai) and X (x.com/RudhvishP) to Organization/Person 'sameAs'?",
- "Your company doc also lists cloud/DevOps, mobile apps (iOS/Android/Flutter), digital marketing/SEO and training workshops. Should any of these become service pages?",
- "Clients from your Dec list not yet on the work page: Indian Food Solutions, Infotrex (redesign), Dhwani Computer Classes. Add them when screenshots are ready?",
 ]
