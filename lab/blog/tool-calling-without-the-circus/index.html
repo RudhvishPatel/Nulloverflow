@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool calling without the circus · Null Overflow Lab</title>
+<meta name="description" content="Schema discipline, idempotent side effects, and a refusal path that does not invent arguments.">
+<link rel="canonical" href="https://null-overflow.com/lab/blog/tool-calling-without-the-circus/">
+<meta name="theme-color" content="#DCE87A">
+<meta property="og:site_name" content="Null Overflow"><meta property="og:type" content="website">
+<meta property="og:url" content="https://null-overflow.com/lab/blog/tool-calling-without-the-circus/"><meta property="og:title" content="Tool calling without the circus · Null Overflow Lab"><meta property="og:description" content="Schema discipline, idempotent side effects, and a refusal path that does not invent arguments.">
+<meta property="og:image" content="https://null-overflow.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tool calling without the circus · Null Overflow Lab"><meta name="twitter:description" content="Schema discipline, idempotent side effects, and a refusal path that does not invent arguments.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-v2-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png"><link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<script>document.documentElement.className='js'</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Tool calling without the circus", "description": "Schema discipline, idempotent side effects, and a refusal path that does not invent arguments.", "datePublished": "2026-07-19", "author": {"@type": "Person", "name": "Rudhvish Patel", "url": "https://null-overflow.com/about/"}, "publisher": {"@type": "Organization", "name": "Null Overflow"}, "mainEntityOfPage": "https://null-overflow.com/lab/blog/tool-calling-without-the-circus/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+ <div class="wrap">
+  <a class="logo" href="/" aria-label="Null Overflow home">Null<span class="o">Ø</span>verflow<span class="dot">.</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu +</button>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/lab/" aria-current="page">Lab</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a class="btn sm" href="/contact/">Let’s talk</a></nav>
+ </div>
+</header>
+<main id="main">
+
+<section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/lab/">Lab</a> / <a href="/lab/blog/">Blog</a></p>
+ <h1 class="post-h">Tool calling without the circus</h1>
+ <div class="sub"><p>Schema discipline, idempotent side effects, and a refusal path that does not invent arguments.</p><p class="eyebrow">Jul 19, 2026 · 1 min read · Rudhvish Patel</p></div></div></section>
+<article class="sec"><div class="wrap two"><aside><p class="eyebrow">Lab blog</p><a class="lab" href="/lab/04/" style="margin-top:32px"><div class="shot"><img src="/assets/img/lab04-d.webp" width="1200" height="750" alt="" loading="lazy"><span class="tag"><i></i>Try it</span></div><div class="row"><span class="n">04</span><div><h3>Prompt Forge</h3><p>Forge a prompt under a token budget, survive three red-team injection waves, version it.</p></div><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div></a></aside><div class="prose post">
+<p>Agents become risky at the moment they can change something: send an email, update a CRM record, issue a refund. Most incidents come from three gaps.</p>
+<h2>1. Loose schemas</h2>
+<p>Every tool gets a strict schema: required fields, enums instead of free text, formats for dates and IDs. Validate arguments on the server before execution and return a clear error the model can recover from. Never trust that the model filled a field correctly because the prompt asked it to.</p>
+<h2>2. Side effects that can't be retried</h2>
+<p>Networks fail and models retry. Give every write an idempotency key so the second attempt does nothing. Anything irreversible (money, deletions, data leaving the company) waits for a human approval step, with the exact action shown.</p>
+<h2>3. No way to say "I don't know"</h2>
+<p>When a required value is missing, models tend to invent a plausible one: a customer ID, an order number, an email address. Give the agent an explicit path to ask the user or stop, and test that it uses it. Log every call with its arguments so a wrong action can be traced and undone.</p>
+<p>For the injection side of this problem, try surviving the red-team waves in <a href="/lab/04/">Prompt Forge</a>.</p>
+
+ <p class="post-next"><span class="eyebrow">Next note</span><a href="/lab/blog/latency-budgets-as-product-copy/">Latency budgets as product copy <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p></div></div></article>
+<section class="cta" aria-labelledby="cta-h">
+ <div class="wrap">
+  <p class="eyebrow">Contact Null Overflow</p>
+  <a class="big" href="mailto:contact@null-overflow.com" style="text-decoration:none">
+   <h2 id="cta-h">Let’s<span class="serif">talk.</span></h2>
+   <span class="arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+  </a>
+  <div class="small">
+   <p>An AI system, an app, a website, or a written plan for which one you need.<br>Tell me the problem, the data involved and your timeline. No forms, no auto-pricing.</p>
+   <div class="r"><a class="btn ghost sm" href="mailto:contact@null-overflow.com">Email me <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><p>or write to <a class="mail" href="mailto:contact@null-overflow.com">contact@null-overflow.com</a></p></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="ftr">
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="/">Null<span class="o">Ø</span>verflow<span class="dot">.</span></a>
+   <div>AI/ML studio: production AI, apps and websites.<br>Led by Rudhvish Patel.</div>
+   <div><a href="mailto:contact@null-overflow.com">contact@null-overflow.com</a><br>Inquiry only · scope set per project</div>
+  </div>
+  <nav aria-label="Footer"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/lab/">Lab</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/lab/blog/">Lab blog</a><a href="/contact/">Contact</a></nav>
+  <p class="copy">© 2026 Null Overflow</p>
+  <div class="mark" aria-hidden="true">NullØverflow<span class="sq"></span></div>
+ </div>
+</footer>
+<script src="/assets/site.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eval harnesses that fit in a terminal · Null Overflow Lab</title>
+<meta name="description" content="Small golden sets, deterministic seeds and readable failure traces: how to keep evals runnable on a laptop.">
+<link rel="canonical" href="https://null-overflow.com/lab/blog/eval-harnesses-that-fit-in-a-terminal/">
+<meta name="theme-color" content="#DCE87A">
+<meta property="og:site_name" content="Null Overflow"><meta property="og:type" content="website">
+<meta property="og:url" content="https://null-overflow.com/lab/blog/eval-harnesses-that-fit-in-a-terminal/"><meta property="og:title" content="Eval harnesses that fit in a terminal · Null Overflow Lab"><meta property="og:description" content="Small golden sets, deterministic seeds and readable failure traces: how to keep evals runnable on a laptop.">
+<meta property="og:image" content="https://null-overflow.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Eval harnesses that fit in a terminal · Null Overflow Lab"><meta name="twitter:description" content="Small golden sets, deterministic seeds and readable failure traces: how to keep evals runnable on a laptop.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-v2-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png"><link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<script>document.documentElement.className='js'</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Eval harnesses that fit in a terminal", "description": "Small golden sets, deterministic seeds and readable failure traces: how to keep evals runnable on a laptop.", "datePublished": "2026-08-04", "author": {"@type": "Person", "name": "Rudhvish Patel", "url": "https://null-overflow.com/about/"}, "publisher": {"@type": "Organization", "name": "Null Overflow"}, "mainEntityOfPage": "https://null-overflow.com/lab/blog/eval-harnesses-that-fit-in-a-terminal/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+ <div class="wrap">
+  <a class="logo" href="/" aria-label="Null Overflow home">Null<span class="o">Ø</span>verflow<span class="dot">.</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu +</button>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/lab/" aria-current="page">Lab</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a class="btn sm" href="/contact/">Let’s talk</a></nav>
+ </div>
+</header>
+<main id="main">
+
+<section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/lab/">Lab</a> / <a href="/lab/blog/">Blog</a></p>
+ <h1 class="post-h">Eval harnesses that fit in a terminal</h1>
+ <div class="sub"><p>Small golden sets, deterministic seeds and readable failure traces: how to keep evals runnable on a laptop.</p><p class="eyebrow">Aug 04, 2026 · 1 min read · Rudhvish Patel</p></div></div></section>
+<article class="sec"><div class="wrap two"><aside><p class="eyebrow">Lab blog</p><a class="lab" href="/lab/03/" style="margin-top:32px"><div class="shot"><img src="/assets/img/lab03-d.webp" width="1200" height="750" alt="" loading="lazy"><span class="tag"><i></i>Try it</span></div><div class="row"><span class="n">03</span><div><h3>Eval Harness</h3><p>Set a ship threshold with live ROC and PR curves, then grade borderline outputs.</p></div><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div></a></aside><div class="prose post">
+<p>Evaluation suites tend to grow until nobody runs them locally. Then they only run in CI, results arrive twenty minutes after the change, and people stop reading them.</p>
+<h2>Keep a small set that always runs</h2>
+<p>Alongside the full suite, keep a golden set of 30 to 100 cases that runs in under a minute. Pick them deliberately: the common questions, the known past failures, and the cases that must be refused.</p>
+<h2>Make runs repeatable</h2>
+<ul>
+<li>Fix temperatures and seeds where the provider allows it, and record the model version with every run.</li>
+<li>Cache retrieval results per case so a prompt change is tested against the same context.</li>
+<li>Grade with code where you can (exact fields, citations present, JSON valid) and with a rubric model only where you must.</li>
+</ul>
+<h2>Print failures a person can read</h2>
+<p>A failing case should print the question, the retrieved sources, the answer and the reason it failed, in plain text. If understanding a failure needs a dashboard, it won't be understood.</p>
+<p>Choosing where to set the pass threshold is its own skill. <a href="/lab/03/">Eval Harness</a> in the lab lets you practise it with live ROC and precision-recall curves.</p>
+
+ <p class="post-next"><span class="eyebrow">Next note</span><a href="/lab/blog/tool-calling-without-the-circus/">Tool calling without the circus <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p></div></div></article>
+<section class="cta" aria-labelledby="cta-h">
+ <div class="wrap">
+  <p class="eyebrow">Contact Null Overflow</p>
+  <a class="big" href="mailto:contact@null-overflow.com" style="text-decoration:none">
+   <h2 id="cta-h">Let’s<span class="serif">talk.</span></h2>
+   <span class="arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+  </a>
+  <div class="small">
+   <p>An AI system, an app, a website, or a written plan for which one you need.<br>Tell me the problem, the data involved and your timeline. No forms, no auto-pricing.</p>
+   <div class="r"><a class="btn ghost sm" href="mailto:contact@null-overflow.com">Email me <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><p>or write to <a class="mail" href="mailto:contact@null-overflow.com">contact@null-overflow.com</a></p></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="ftr">
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="/">Null<span class="o">Ø</span>verflow<span class="dot">.</span></a>
+   <div>AI/ML studio: production AI, apps and websites.<br>Led by Rudhvish Patel.</div>
+   <div><a href="mailto:contact@null-overflow.com">contact@null-overflow.com</a><br>Inquiry only · scope set per project</div>
+  </div>
+  <nav aria-label="Footer"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/lab/">Lab</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/lab/blog/">Lab blog</a><a href="/contact/">Contact</a></nav>
+  <p class="copy">© 2026 Null Overflow</p>
+  <div class="mark" aria-hidden="true">NullØverflow<span class="sq"></span></div>
+ </div>
+</footer>
+<script src="/assets/site.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a CCTV theft-detection pilot should measure · Null Overflow Lab</title>
+<meta name="description" content="Vendors quote accuracy. Store owners need to know how many real events get caught and how many pointless alerts their staff will have to wave away each shift.">
+<link rel="canonical" href="https://null-overflow.com/lab/blog/what-a-theft-detection-pilot-measures/">
+<meta name="theme-color" content="#DCE87A">
+<meta property="og:site_name" content="Null Overflow"><meta property="og:type" content="website">
+<meta property="og:url" content="https://null-overflow.com/lab/blog/what-a-theft-detection-pilot-measures/"><meta property="og:title" content="What a CCTV theft-detection pilot should measure · Null Overflow Lab"><meta property="og:description" content="Vendors quote accuracy. Store owners need to know how many real events get caught and how many pointless alerts their staff will have to wave away each shift.">
+<meta property="og:image" content="https://null-overflow.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="What a CCTV theft-detection pilot should measure · Null Overflow Lab"><meta name="twitter:description" content="Vendors quote accuracy. Store owners need to know how many real events get caught and how many pointless alerts their staff will have to wave away each shift.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-v2-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png"><link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<script>document.documentElement.className='js'</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What a CCTV theft-detection pilot should measure", "description": "Vendors quote accuracy. Store owners need to know how many real events get caught and how many pointless alerts their staff will have to wave away each shift.", "datePublished": "2026-11-07", "author": {"@type": "Person", "name": "Rudhvish Patel", "url": "https://null-overflow.com/about/"}, "publisher": {"@type": "Organization", "name": "Null Overflow"}, "mainEntityOfPage": "https://null-overflow.com/lab/blog/what-a-theft-detection-pilot-measures/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+ <div class="wrap">
+  <a class="logo" href="/" aria-label="Null Overflow home">Null<span class="o">Ø</span>verflow<span class="dot">.</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu +</button>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/lab/" aria-current="page">Lab</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a class="btn sm" href="/contact/">Let’s talk</a></nav>
+ </div>
+</header>
+<main id="main">
+
+<section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/lab/">Lab</a> / <a href="/lab/blog/">Blog</a></p>
+ <h1 class="post-h">What a CCTV theft-detection pilot should measure</h1>
+ <div class="sub"><p>Vendors quote accuracy. Store owners need to know how many real events get caught and how many pointless alerts their staff will have to wave away each shift.</p><p class="eyebrow">Nov 07, 2026 · 1 min read · Rudhvish Patel</p></div></div></section>
+<article class="sec"><div class="wrap two"><aside><p class="eyebrow">Lab blog</p><a class="lab" href="/lab/11/" style="margin-top:32px"><div class="shot"><img src="/assets/img/lab11-d.webp" width="1200" height="750" alt="" loading="lazy"><span class="tag"><i></i>Try it</span></div><div class="row"><span class="n">11</span><div><h3>CNN Vision Lab</h3><p>Draw a digit, watch every filter develop, then fool the network with a few pixels.</p></div><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div></a></aside><div class="prose post">
+<p>Computer vision on existing cameras can flag restricted-zone entry, after-hours motion, loitering and items leaving a shelf. Whether it is worth paying for depends on two numbers measured on <em>your</em> footage, not a benchmark.</p>
+<h2>Recall: how many real events it caught</h2>
+<p>During the pilot, staff or a reviewer label the real incidents on the selected cameras. Recall is caught incidents divided by real incidents. A system with 95% "accuracy" on a public dataset can have far lower recall in a dim stockroom with a fisheye lens.</p>
+<h2>Alerts per shift: the number that decides adoption</h2>
+<p>Precision matters, but people feel it as interruptions. Twenty false alerts a night and the team mutes the channel in a week. I report false alerts per camera per shift alongside precision, and tune thresholds per camera until that number is something a person will actually look at.</p>
+<h2>What else the pilot records</h2>
+<ul>
+<li><b>Latency:</b> seconds from event to alert with clip attached. An alert that arrives after the person has left is a report, not an alert.</li>
+<li><b>Coverage gaps:</b> blind spots, glare windows and cameras whose angle makes the task impossible. Sometimes the fix is moving a camera, not a better model.</li>
+<li><b>Cost per camera:</b> edge device or cloud inference, storage, and the hours someone spends reviewing.</li>
+</ul>
+<h2>Privacy is part of the spec</h2>
+<p>Face recognition stays off by default, clips are retained for a short, written period, and signage and local legal requirements are reviewed before go-live. A pilot that skips this is a liability, however good its recall.</p>
+<p>The deliverable is a one-page result: recall, alerts per shift, latency and cost on your cameras, and a go or no-go recommendation.</p>
+
+ <p class="post-next"><span class="eyebrow">Next note</span><a href="/lab/blog/calibration-loops-for-genai/">Calibration loops for GenAI product sense <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p></div></div></article>
+<section class="cta" aria-labelledby="cta-h">
+ <div class="wrap">
+  <p class="eyebrow">Contact Null Overflow</p>
+  <a class="big" href="mailto:contact@null-overflow.com" style="text-decoration:none">
+   <h2 id="cta-h">Let’s<span class="serif">talk.</span></h2>
+   <span class="arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+  </a>
+  <div class="small">
+   <p>An AI system, an app, a website, or a written plan for which one you need.<br>Tell me the problem, the data involved and your timeline. No forms, no auto-pricing.</p>
+   <div class="r"><a class="btn ghost sm" href="mailto:contact@null-overflow.com">Email me <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><p>or write to <a class="mail" href="mailto:contact@null-overflow.com">contact@null-overflow.com</a></p></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="ftr">
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="/">Null<span class="o">Ø</span>verflow<span class="dot">.</span></a>
+   <div>AI/ML studio: production AI, apps and websites.<br>Led by Rudhvish Patel.</div>
+   <div><a href="mailto:contact@null-overflow.com">contact@null-overflow.com</a><br>Inquiry only · scope set per project</div>
+  </div>
+  <nav aria-label="Footer"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/lab/">Lab</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/lab/blog/">Lab blog</a><a href="/contact/">Contact</a></nav>
+  <p class="copy">© 2026 Null Overflow</p>
+  <div class="mark" aria-hidden="true">NullØverflow<span class="sq"></span></div>
+ </div>
+</footer>
+<script src="/assets/site.js?v=2" defer></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG that respects permissions · Null Overflow Lab</title>
+<meta name="description" content="A company chatbot that can read everything will eventually tell someone something they were never allowed to see. Here is how to stop that at retrieval time, not in the prompt.">
+<link rel="canonical" href="https://null-overflow.com/lab/blog/rag-that-respects-permissions/">
+<meta name="theme-color" content="#DCE87A">
+<meta property="og:site_name" content="Null Overflow"><meta property="og:type" content="website">
+<meta property="og:url" content="https://null-overflow.com/lab/blog/rag-that-respects-permissions/"><meta property="og:title" content="RAG that respects permissions · Null Overflow Lab"><meta property="og:description" content="A company chatbot that can read everything will eventually tell someone something they were never allowed to see. Here is how to stop that at retrieval time, not in the prompt.">
+<meta property="og:image" content="https://null-overflow.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="RAG that respects permissions · Null Overflow Lab"><meta name="twitter:description" content="A company chatbot that can read everything will eventually tell someone something they were never allowed to see. Here is how to stop that at retrieval time, not in the prompt.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-v2-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png"><link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<script>document.documentElement.className='js'</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "RAG that respects permissions", "description": "A company chatbot that can read everything will eventually tell someone something they were never allowed to see. Here is how to stop that at retrieval time, not in the prompt.", "datePublished": "2026-11-07", "author": {"@type": "Person", "name": "Rudhvish Patel", "url": "https://null-overflow.com/about/"}, "publisher": {"@type": "Organization", "name": "Null Overflow"}, "mainEntityOfPage": "https://null-overflow.com/lab/blog/rag-that-respects-permissions/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+ <div class="wrap">
+  <a class="logo" href="/" aria-label="Null Overflow home">Null<span class="o">Ø</span>verflow<span class="dot">.</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu +</button>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/lab/" aria-current="page">Lab</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a class="btn sm" href="/contact/">Let’s talk</a></nav>
+ </div>
+</header>
+<main id="main">
+
+<section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/lab/">Lab</a> / <a href="/lab/blog/">Blog</a></p>
+ <h1 class="post-h">RAG that respects permissions</h1>
+ <div class="sub"><p>A company chatbot that can read everything will eventually tell someone something they were never allowed to see. Here is how to stop that at retrieval time, not in the prompt.</p><p class="eyebrow">Nov 07, 2026 · 2 min read · Rudhvish Patel</p></div></div></section>
+<article class="sec"><div class="wrap two"><aside><p class="eyebrow">Lab blog</p><a class="lab" href="/lab/03/" style="margin-top:32px"><div class="shot"><img src="/assets/img/lab03-d.webp" width="1200" height="750" alt="" loading="lazy"><span class="tag"><i></i>Try it</span></div><div class="row"><span class="n">03</span><div><h3>Eval Harness</h3><p>Set a ship threshold with live ROC and PR curves, then grade borderline outputs.</p></div><span class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></div></a></aside><div class="prose post">
+<p>The fastest way to build an internal assistant is to index every document into one vector store and let the model answer from whatever comes back. It demos well. It also means a sales rep can ask about salary bands and get a confident, cited answer from an HR spreadsheet.</p>
+<h2>Prompts are not access control</h2>
+<p>"Only answer from documents the user is allowed to see" in a system prompt does nothing: by the time the model reads that line, the restricted text is already in its context window. The model can't un-read it, and a prompt injection in another document can tell it to ignore the rule. Permission checks have to happen before anything reaches the model.</p>
+<h2>Filter at retrieval, using the source system's rules</h2>
+<ul>
+<li><b>Carry ACLs into the index.</b> Every chunk stores the groups or user IDs that can read its source document, copied from SharePoint, Google Drive, the CRM or SAP at ingest time.</li>
+<li><b>Filter in the query, not after it.</b> The vector search runs with a metadata filter for the caller's groups. Post-filtering the top 10 results means a user with narrow access often gets zero useful passages and the bot starts guessing.</li>
+<li><b>Resolve identity server-side.</b> The user's groups come from your identity provider on the backend, never from a field the browser sends.</li>
+<li><b>Re-sync on change.</b> Permission changes need to reach the index within minutes. A nightly job means a fired contractor keeps access until tomorrow.</li>
+</ul>
+<h2>Test it like a security feature</h2>
+<p>An eval set for a permissioned RAG system needs negative cases: questions a given role should <em>not</em> be able to answer, run as that role, on every release. The pass condition is "I don't have access to that" or a refusal, never a partial leak. Log retrieval results with the caller's identity so an audit can show exactly which chunks a user saw.</p>
+<p>None of this is exotic. It is the same least-privilege rule every other system already follows, applied one step earlier than most chatbot tutorials apply it.</p>
+
+ <p class="post-next"><span class="eyebrow">Next note</span><a href="/lab/blog/what-a-theft-detection-pilot-measures/">What a CCTV theft-detection pilot should measure <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p></div></div></article>
+<section class="cta" aria-labelledby="cta-h">
+ <div class="wrap">
+  <p class="eyebrow">Contact Null Overflow</p>
+  <a class="big" href="mailto:contact@null-overflow.com" style="text-decoration:none">
+   <h2 id="cta-h">Let’s<span class="serif">talk.</span></h2>
+   <span class="arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+  </a>
+  <div class="small">
+   <p>An AI system, an app, a website, or a written plan for which one you need.<br>Tell me the problem, the data involved and your timeline. No forms, no auto-pricing.</p>
+   <div class="r"><a class="btn ghost sm" href="mailto:contact@null-overflow.com">Email me <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><p>or write to <a class="mail" href="mailto:contact@null-overflow.com">contact@null-overflow.com</a></p></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="ftr">
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="/">Null<span class="o">Ø</span>verflow<span class="dot">.</span></a>
+   <div>AI/ML studio: production AI, apps and websites.<br>Led by Rudhvish Patel.</div>
+   <div><a href="mailto:contact@null-overflow.com">contact@null-overflow.com</a><br>Inquiry only · scope set per project</div>
+  </div>
+  <nav aria-label="Footer"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/lab/">Lab</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/lab/blog/">Lab blog</a><a href="/contact/">Contact</a></nav>
+  <p class="copy">© 2026 Null Overflow</p>
+  <div class="mark" aria-hidden="true">NullØverflow<span class="sq"></span></div>
+ </div>
+</footer>
+<script src="/assets/site.js?v=2" defer></script>
+</body>
+</html>

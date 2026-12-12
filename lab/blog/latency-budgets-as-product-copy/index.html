@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latency budgets as product copy · Null Overflow Lab</title>
+<meta name="description" content="If p95 is 4.2 seconds, the interface should say so. Treat timing as UX copy, not an infrastructure footnote.">
+<link rel="canonical" href="https://null-overflow.com/lab/blog/latency-budgets-as-product-copy/">
+<meta name="theme-color" content="#DCE87A">
+<meta property="og:site_name" content="Null Overflow"><meta property="og:type" content="website">
+<meta property="og:url" content="https://null-overflow.com/lab/blog/latency-budgets-as-product-copy/"><meta property="og:title" content="Latency budgets as product copy · Null Overflow Lab"><meta property="og:description" content="If p95 is 4.2 seconds, the interface should say so. Treat timing as UX copy, not an infrastructure footnote.">
+<meta property="og:image" content="https://null-overflow.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Latency budgets as product copy · Null Overflow Lab"><meta name="twitter:description" content="If p95 is 4.2 seconds, the interface should say so. Treat timing as UX copy, not an infrastructure footnote.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-v2-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png"><link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<script>document.documentElement.className='js'</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Latency budgets as product copy", "description": "If p95 is 4.2 seconds, the interface should say so. Treat timing as UX copy, not an infrastructure footnote.", "datePublished": "2026-06-30", "author": {"@type": "Person", "name": "Rudhvish Patel", "url": "https://null-overflow.com/about/"}, "publisher": {"@type": "Organization", "name": "Null Overflow"}, "mainEntityOfPage": "https://null-overflow.com/lab/blog/latency-budgets-as-product-copy/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+ <div class="wrap">
+  <a class="logo" href="/" aria-label="Null Overflow home">Null<span class="o">Ø</span>verflow<span class="dot">.</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu +</button>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/lab/" aria-current="page">Lab</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a class="btn sm" href="/contact/">Let’s talk</a></nav>
+ </div>
+</header>
+<main id="main">
+
+<section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/lab/">Lab</a> / <a href="/lab/blog/">Blog</a></p>
+ <h1 class="post-h">Latency budgets as product copy</h1>
+ <div class="sub"><p>If p95 is 4.2 seconds, the interface should say so. Treat timing as UX copy, not an infrastructure footnote.</p><p class="eyebrow">Jun 30, 2026 · 1 min read · Rudhvish Patel</p></div></div></section>
+<article class="sec"><div class="wrap two"><aside><p class="eyebrow">Lab blog</p></aside><div class="prose post">
+<p>LLM features are slow compared with the rest of an app, and they vary. A median of 1.5 seconds can hide a p95 of 6. Users don't experience the median; they experience the wait they happened to get.</p>
+<h2>Set the budget first</h2>
+<p>Decide what each step is allowed: retrieval 300 ms, model first token 1.2 s, tool calls 800 ms each. Measure every step separately so you know which one broke the budget.</p>
+<h2>Then design for it</h2>
+<ul>
+<li><b>Stream</b> the answer as soon as the first tokens arrive.</li>
+<li><b>Show real progress</b>: "Searching 3 sources", "Checking your order". Specific beats a spinner.</li>
+<li><b>Say when it will be slow.</b> A long report can say "about 30 seconds" up front and be forgiven; a silent 30 seconds will not be.</li>
+<li><b>Have a fallback</b> for the slow tail: a smaller model, a cached answer, or a "we'll email it to you" path.</li>
+</ul>
+<p>Latency is a product decision that happens to be measured by infrastructure. Writing it down where users can see it keeps everyone honest.</p>
+
+ <p class="post-next"><span class="eyebrow">Next note</span><a href="/lab/blog/rag-that-respects-permissions/">RAG that respects permissions <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></p></div></div></article>
+<section class="cta" aria-labelledby="cta-h">
+ <div class="wrap">
+  <p class="eyebrow">Contact Null Overflow</p>
+  <a class="big" href="mailto:contact@null-overflow.com" style="text-decoration:none">
+   <h2 id="cta-h">Let’s<span class="serif">talk.</span></h2>
+   <span class="arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+  </a>
+  <div class="small">
+   <p>An AI system, an app, a website, or a written plan for which one you need.<br>Tell me the problem, the data involved and your timeline. No forms, no auto-pricing.</p>
+   <div class="r"><a class="btn ghost sm" href="mailto:contact@null-overflow.com">Email me <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><p>or write to <a class="mail" href="mailto:contact@null-overflow.com">contact@null-overflow.com</a></p></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="ftr">
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="/">Null<span class="o">Ø</span>verflow<span class="dot">.</span></a>
+   <div>AI/ML studio: production AI, apps and websites.<br>Led by Rudhvish Patel.</div>
+   <div><a href="mailto:contact@null-overflow.com">contact@null-overflow.com</a><br>Inquiry only · scope set per project</div>
+  </div>
+  <nav aria-label="Footer"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/lab/">Lab</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/lab/blog/">Lab blog</a><a href="/contact/">Contact</a></nav>
+  <p class="copy">© 2026 Null Overflow</p>
+  <div class="mark" aria-hidden="true">NullØverflow<span class="sq"></span></div>
+ </div>
+</footer>
+<script src="/assets/site.js?v=2" defer></script>
+</body>
+</html>

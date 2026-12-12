@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI/ML Engineering Blog · Null Overflow Lab</title>
+<meta name="description" content="Field notes from the Null Overflow bench: RAG permissions, evals, embedding drift, tool calling, latency budgets and computer vision pilots.">
+<link rel="canonical" href="https://null-overflow.com/lab/blog/">
+<meta name="theme-color" content="#DCE87A">
+<meta property="og:site_name" content="Null Overflow"><meta property="og:type" content="website">
+<meta property="og:url" content="https://null-overflow.com/lab/blog/"><meta property="og:title" content="AI/ML Engineering Blog · Null Overflow Lab"><meta property="og:description" content="Field notes from the Null Overflow bench: RAG permissions, evals, embedding drift, tool calling, latency budgets and computer vision pilots.">
+<meta property="og:image" content="https://null-overflow.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI/ML Engineering Blog · Null Overflow Lab"><meta name="twitter:description" content="Field notes from the Null Overflow bench: RAG permissions, evals, embedding drift, tool calling, latency budgets and computer vision pilots.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-v2-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png"><link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<script>document.documentElement.className='js'</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+ <div class="wrap">
+  <a class="logo" href="/" aria-label="Null Overflow home">Null<span class="o">Ø</span>verflow<span class="dot">.</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu +</button>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/lab/" aria-current="page">Lab</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a class="btn sm" href="/contact/">Let’s talk</a></nav>
+ </div>
+</header>
+<main id="main">
+
+<section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/lab/">Lab</a> / Blog</p>
+ <h1>Field<span class="serif">notes.</span></h1>
+ <div class="sub"><p>Short, practical notes from building production AI: what broke, what fixed it, and what to measure.</p><a class="btn" href="/lab/">Play the labs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></div></section>
+<section class="sec"><div class="wrap notes"><div><p class="eyebrow">7 notes</p></div><div class="list"><a href="/lab/blog/rag-that-respects-permissions/"><span class="date">Nov 07, 2026</span><div><h3>RAG that respects permissions</h3><p>A company chatbot that can read everything will eventually tell someone something they were never allowed to see. Here is how to stop that at retrieval time, not in the prompt.</p></div><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="/lab/blog/what-a-theft-detection-pilot-measures/"><span class="date">Nov 07, 2026</span><div><h3>What a CCTV theft-detection pilot should measure</h3><p>Vendors quote accuracy. Store owners need to know how many real events get caught and how many pointless alerts their staff will have to wave away each shift.</p></div><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="/lab/blog/calibration-loops-for-genai/"><span class="date">Sep 10, 2026</span><div><h3>Calibration loops for GenAI product sense</h3><p>Why human-in-the-loop magnitude checks beat raw leaderboard chasing when shipping retrieval and tool-use stacks.</p></div><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="/lab/blog/embedding-drift-on-crt-time/"><span class="date">Aug 28, 2026</span><div><h3>Embedding drift, caught early</h3><p>Vector indexes age quietly. A short field note on monitoring centroid shift without drowning in dashboards.</p></div><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="/lab/blog/eval-harnesses-that-fit-in-a-terminal/"><span class="date">Aug 04, 2026</span><div><h3>Eval harnesses that fit in a terminal</h3><p>Small golden sets, deterministic seeds and readable failure traces: how to keep evals runnable on a laptop.</p></div><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="/lab/blog/tool-calling-without-the-circus/"><span class="date">Jul 19, 2026</span><div><h3>Tool calling without the circus</h3><p>Schema discipline, idempotent side effects, and a refusal path that does not invent arguments.</p></div><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><a href="/lab/blog/latency-budgets-as-product-copy/"><span class="date">Jun 30, 2026</span><div><h3>Latency budgets as product copy</h3><p>If p95 is 4.2 seconds, the interface should say so. Treat timing as UX copy, not an infrastructure footnote.</p></div><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></div></section>
+<section class="cta" aria-labelledby="cta-h">
+ <div class="wrap">
+  <p class="eyebrow">Contact Null Overflow</p>
+  <a class="big" href="mailto:contact@null-overflow.com" style="text-decoration:none">
+   <h2 id="cta-h">Let’s<span class="serif">talk.</span></h2>
+   <span class="arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+  </a>
+  <div class="small">
+   <p>An AI system, an app, a website, or a written plan for which one you need.<br>Tell me the problem, the data involved and your timeline. No forms, no auto-pricing.</p>
+   <div class="r"><a class="btn ghost sm" href="mailto:contact@null-overflow.com">Email me <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><p>or write to <a class="mail" href="mailto:contact@null-overflow.com">contact@null-overflow.com</a></p></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="ftr">
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="/">Null<span class="o">Ø</span>verflow<span class="dot">.</span></a>
+   <div>AI/ML studio: production AI, apps and websites.<br>Led by Rudhvish Patel.</div>
+   <div><a href="mailto:contact@null-overflow.com">contact@null-overflow.com</a><br>Inquiry only · scope set per project</div>
+  </div>
+  <nav aria-label="Footer"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/lab/">Lab</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/lab/blog/">Lab blog</a><a href="/contact/">Contact</a></nav>
+  <p class="copy">© 2026 Null Overflow</p>
+  <div class="mark" aria-hidden="true">NullØverflow<span class="sq"></span></div>
+ </div>
+</footer>
+<script src="/assets/site.js?v=2" defer></script>
+</body>
+</html>
