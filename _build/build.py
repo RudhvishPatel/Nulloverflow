@@ -6,6 +6,8 @@ import json, os, html, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from posts import POSTS
 from scenes import S as SCENE
+from svcdetail import D as SVCD, WEB, ASK, STAGED
+import datetime, hashlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.load(open(ROOT / "_build" / "content.json"))
@@ -94,8 +96,11 @@ GROUPS = [
  ("Vision & security","Cameras and signals turned into alerts people act on.","svc-vision",["theft-detection","cv-ocr","anomaly"]),
  ("Data & ML","Models and pipelines that hold up under real traffic.","svc-data",["ml-engineering","data-platforms","recs-forecasting"]),
  ("Research & hardening","Evidence before you build, and attacks before someone else runs them.","svc-research",["applied-research","llm-security","ai-readiness"]),
+ ("Websites & apps","Fast, findable websites and the web apps behind them.","shop",["web-apps"]),
 ]
-SVC = {s["id"]: s for s in DATA["services"]}
+SVC = {s["id"]: s for s in DATA["services"] + [WEB]}
+NSVC = sum(len(g[3]) for g in GROUPS)
+WORDS = {5:"Five",6:"Six",15:"Fifteen",16:"Sixteen"}
 AUD = [
  ("shop","Local businesses","A fast, findable website and the small automations that save the owner an hour a day.",None,None),
  ("food","Restaurants & retail","Menus, pickup ordering, catering requests and local search that brings people in.",None,None),
@@ -119,8 +124,21 @@ CREDS = ["MS CS (AI) · DePaul","AWS AI Practitioner","AWS Cloud","CompTIA Secur
 SYSICO = {"ent":SCENE["ent"],"chart":SCENE["svc-data"],"chat":SCENE["svc-ai"],"flow":SCENE["svc-auto"],"eye":SCENE["svc-vision"]}
 
 # ---------------------------------------------------------------- chrome
-def head(title, desc, path, extra=""):
+ORG = {"@type":"Organization","@id":SITE+"/#org","name":"Null Overflow","url":SITE+"/","email":EMAIL,
+       "logo":SITE+"/icon-512.png","founder":{"@id":SITE+"/#rudhvish"},
+       "description":"AI/ML studio: web and app development, AI integration, machine learning and data analysis."}
+WEBSITE = {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"Null Overflow","publisher":{"@id":SITE+"/#org"}}
+
+def crumbs_ld(crumbs):
+    return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":SITE+u} for i,(n,u) in enumerate(crumbs)]}
+
+def ld_script(path, crumbs=None, items=()):
+    g = [ORG, WEBSITE] + ([crumbs_ld(crumbs)] if crumbs else []) + list(items)
+    return '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@graph":g}) + '</script>'
+
+def head(title, desc, path, extra="", crumbs=None, items=()):
     url = SITE + path
+    extra = ld_script(path, crumbs, items) + "\n" + extra
     return f'''<!doctype html>
 <html lang="en" class="no-js">
 <head>
@@ -200,7 +218,7 @@ def sec_head(eyebrow, big, serif, lede="", hid=""):
 def mock(p, cls=""):
     return (f'<div class="browser"><div class="bar"><i></i><i></i><i></i><span>{e(p["url"])}</span></div>'
             f'<img src="/assets/img/{p["img"]}-d.webp" width="1200" height="750" alt="{e(p["title"])} desktop screen" loading="lazy"></div>'
-            + (f'<div class="phone"><img src="/assets/img/{p["img"]}-m.webp" width="390" height="844" alt="" loading="lazy"></div>' if p.get("mobile", True) else ""))
+            + (f'<div class="phone"><img src="/assets/img/{p["img"]}-m.webp" width="390" height="844" alt="{e(p["title"])} mobile screen" loading="lazy"></div>' if p.get("mobile", True) else ""))
 
 def work_card(p, wide=False, offset=False, href=None):
     href = href or f'/work/#{p["slug"]}'
@@ -226,14 +244,14 @@ def paper_card(href="/work/#systems", n="08", offset=True):
 
 def lab_card(n, t, d, skill):
     return f'''<a class="lab rv" href="/lab/{n}/">
- <div class="shot"><img src="/assets/img/lab{n}-d.webp" width="1200" height="750" alt="Screenshot of the {e(t)} lab" loading="lazy"><span class="tag"><i></i>Live</span></div>
+ <div class="shot"><img src="/assets/img/lab{n}-d.webp" width="1200" height="750" alt="Screenshot of the {e(t)} interactive lab" loading="lazy"><span class="tag"><i></i>Live</span></div>
  <div class="row"><span class="n">{n}</span><div><h3>{e(t)}</h3><p>{e(d)}</p><span class="skill">{e(skill)}</span></div><span class="play" aria-hidden="true">{ARROW}</span></div>
 </a>'''
 
 def service_row(gi, g, link=True):
     name, lede, ico, ids = g
     tag = "a" if link else "div"
-    hrefattr = f' href="/services/#{ids[0]}"' if link else ""
+    hrefattr = f' href="/services/{ids[0]}/"' if link else ""
     items = " · ".join(SVC[i]["title"] for i in ids)
     return f'''<{tag} class="rowi rv"{hrefattr}>
  <span class="n">0{gi}</span><h3>{e(name)}</h3><span class="ico">{SCENE[ico]}</span>
@@ -274,14 +292,10 @@ HERO_ILL = '''<div class="hero-ill" aria-hidden="true">
 
 # ---------------------------------------------------------------- pages
 def page_home():
-    title = "Null Overflow — AI/ML Studio: Chatbots, RAG and Automation"
-    desc = "Null Overflow is an AI/ML studio that builds production LLM and RAG chatbots, AI agents, n8n workflow automation, computer vision and ML systems on AWS."
-    ld = {"@context":"https://schema.org","@graph":[
-        {"@type":"Organization","@id":SITE+"/#org","name":"Null Overflow","url":SITE+"/","email":EMAIL,"founder":{"@id":SITE+"/#rudhvish"},
-         "description":desc},
-        {"@type":"Person","@id":SITE+"/#rudhvish","name":"Rudhvish Patel","jobTitle":"AI/ML Engineer (Technical Lead)","alumniOf":"DePaul University","worksFor":{"@id":SITE+"/#org"}},
-        {"@type":"WebSite","url":SITE+"/","name":"Null Overflow"}]}
-    extra = f'<script type="application/ld+json">{json.dumps(ld)}</script>'
+    title = "Null Overflow: Web & App Development, AI, ML & Data Analysis"
+    desc = "Null Overflow builds websites and web apps, integrates AI chatbots, RAG and agents into your business, and ships machine learning and data analysis on AWS."
+    PERSON = {"@type":"Person","@id":SITE+"/#rudhvish","name":"Rudhvish Patel","jobTitle":"AI/ML Engineer (Technical Lead)","alumniOf":"DePaul University","worksFor":{"@id":SITE+"/#org"},"url":SITE+"/about/"}
+    extra = ""
     yogi = PROJECTS[0]
     work = []
     rest = PROJECTS[1:]
@@ -294,7 +308,7 @@ def page_home():
     faq_all = [it for g in DATA["faq"] for it in g["items"]]
     pick = [0,1,4,5,8,14,16,17]
     faqs = "".join(faq_item(i+1, faq_all[k]["q"], faq_all[k]["a"], i==0) for i,k in enumerate(pick) if k < len(faq_all))
-    return head(title, desc, "/", extra) + header() + f'''
+    return head(title, desc, "/", extra, items=[PERSON]) + header() + f'''
 <section class="hero" data-hdr>
  <div class="wrap">
   <p class="eyebrow">AI/ML engineering, apps &amp; websites / Led by Rudhvish Patel</p>
@@ -345,9 +359,9 @@ def page_home():
 
 <section class="sec sand" id="services" aria-labelledby="svc-h">
  <div class="wrap">
-  {sec_head("Services","Services.","","Fifteen services in five groups. Pick the problem, not the buzzword.","svc-h")}
+  {sec_head("Services","Services.","",f"{WORDS[NSVC]} services in {WORDS[len(GROUPS)].lower()} groups. Pick the problem, not the buzzword.","svc-h")}
   <div class="rows">{"".join(service_row(i+1,g) for i,g in enumerate(GROUPS))}</div>
-  <p class="note rv">Also: websites and web apps for small businesses, from restaurants and retail to <a href="/work/#yogi">home services</a> and <a href="/work/#ascend">advisory firms</a>, and an <a href="/services/#ai-readiness">AI readiness review</a> when you're not sure what to build yet.</p>
+  <p class="note rv">Also: websites and web apps for small businesses, from restaurants and retail to <a href="/work/#yogi">home services</a> and <a href="/work/#ascend">advisory firms</a>, and an <a href="/services/ai-readiness/">AI readiness review</a> when you're not sure what to build yet.</p>
  </div>
 </section>
 
@@ -410,7 +424,7 @@ def page_home():
 ''' + cta() + footer()
 
 def page_work():
-    title = "AI/ML Case Studies and Projects · Null Overflow"
+    title = "Web, App and AI/ML Case Studies and Projects · Null Overflow"
     desc = "Selected work: apps and websites for HVAC, restaurant, advisory and D2C businesses, GenAI in SAP workflows, IEEE eScience 2025 research, and ML systems on AWS."
     blocks = []
     for p in PROJECTS:
@@ -422,7 +436,7 @@ def page_work():
  </div>
 </article>''')
     sysrows = "".join(f'''<div class="rowi rv"><span class="n">{s["n"]}</span><div class="ttl"><h3>{e(s["title"])}</h3><p class="muted" style="font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:10px">{e(s["org"])}</p></div><span class="ico">{SYSICO[s["ico"]]}</span><div><p>{e(s["p"])}</p><div class="tags">{"".join(f"<span>{e(t)}</span>" for t in s["tags"])}</div></div><span></span></div>''' for s in SYSTEMS)
-    return head(title, desc, "/work/") + header("/work/") + f'''
+    return head(title, desc, "/work/", crumbs=[("Home","/"),("Work","/work/")]) + header("/work/") + f'''
 <section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / Work</p>
  <h1>Selected<span class="serif">work.</span></h1>
  <div class="sub"><p>Apps and websites for real businesses, AI platforms in production, and published research.</p><a class="btn" href="#systems">ML systems {DOWN}</a></div></div></section>
@@ -441,22 +455,22 @@ def page_services():
         rows = []
         for sid in ids:
             k += 1; s = SVC[sid]
-            rows.append(f'''<div class="rowi svc rv" id="{sid}"><span class="n">{k:02d}</span><h3>{e(s["title"])}</h3><span class="ico">{SCENE[ico]}</span>
+            rows.append(f'''<div class="rowi svc rv" id="{sid}"><span class="n">{k:02d}</span><h3><a href="/services/{sid}/">{e(s["title"])}</a></h3><span class="ico">{SCENE[ico]}</span>
  <div class="det"><p>{e(s["problem"])}</p><details><summary>Approach &amp; deliverable</summary><dl><div><dt>Approach</dt><dd>{e(s["approach"])}</dd></div><div><dt>Deliverable</dt><dd>{e(s["deliverable"])}</dd></div></dl></details>
- <div class="tags">{"".join(f"<span>{e(t)}</span>" for t in s["tags"])}</div></div><a class="go" href="mailto:{EMAIL}?subject={e(s["title"])}" aria-label="Ask about {e(s["title"])}">{ARROW}</a></div>''')
+ <div class="tags">{"".join(f"<span>{e(t)}</span>" for t in s["tags"])}</div></div><a class="go" href="/services/{sid}/" aria-label="{e(s["title"])}: details and FAQ">{ARROW}</a></div>''')
         out.append(f'<div class="group-h rv"><h2>0{gi+1} {e(name)}</h2><p>{e(lede)}</p></div><div class="rows">{"".join(rows)}</div>')
-    return head(title, desc, "/services/") + header("/services/") + f'''
+    return head(title, desc, "/services/", crumbs=[("Home","/"),("Services","/services/")]) + header("/services/") + f'''
 <section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / Services</p>
  <h1>Services.</h1>
- <div class="sub"><p>Five groups, fifteen services. Scope is set per project; there are no packages and no public price list.</p><a class="btn" href="/contact/">Start with a problem {ARROW}</a></div></div></section>
+ <div class="sub"><p>{WORDS[len(GROUPS)]} groups, {WORDS[NSVC].lower()} services. Scope is set per project; there are no packages and no public price list.</p><a class="btn" href="/contact/">Start with a problem {ARROW}</a></div></div></section>
 <section class="sec"><div class="wrap">{"".join(out)}
- <p class="note rv">Websites and web apps are built on request too, see <a href="/work/">the work</a>. Not sure which of these you need? Start with the <a href="#ai-readiness">AI readiness review</a>.</p></div></section>
+ <p class="note rv">Websites and web apps: see <a href="/services/web-apps/">websites &amp; web apps</a> and <a href="/work/">the work</a>. Not sure which of these you need? Start with the <a href="/services/ai-readiness/">AI readiness review</a>.</p></div></section>
 ''' + cta() + footer()
 
 def page_lab():
-    title = "AI Lab: 12 Interactive ML Games · Null Overflow"
+    title = "AI Lab: 12 Free Machine Learning Games · Null Overflow"
     desc = "Play 12 free browser-based AI and machine learning experiments: gradient descent golf, attention heads, CNN digits, embeddings, RL agents and prompt security."
-    return head(title, desc, "/lab/") + header("/lab/") + f'''
+    return head(title, desc, "/lab/", crumbs=[("Home","/"),("Lab","/lab/")]) + header("/lab/") + f'''
 <section class="phero dark" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / Lab</p>
  <h1>AI Lab<span class="serif">/ play.</span></h1>
  <div class="sub"><p>Twelve small, browser-only machine learning experiments. Daily seeds, real models, scores you can beat. Nothing leaves your machine.</p><a class="btn ghost" style="color:var(--cream);border-color:var(--cream)" href="/lab/blog/">Lab blog {ARROW}</a></div></div></section>
@@ -472,7 +486,7 @@ def page_about():
           ("2024–","Multilingual LLM + recommendations, ReDDDoT","Multilingual generation and ranking for live journeys."),
           ("2023–","ML lead, Techify Solutions","SageMaker lead scoring with voice follow-up; QA and ML engineering."),
           ("—","MS Computer Science (AI), DePaul University","Research in multilingual NLP and health data.")]
-    return head(title, desc, "/about/") + header("/about/") + f'''
+    return head(title, desc, "/about/", crumbs=[("Home","/"),("About","/about/")]) + header("/about/") + f'''
 <section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / About</p>
  <h1>Rudhvish<span class="serif">Patel.</span></h1>
  <div class="sub"><p>Founder of Null Overflow. AI/ML Engineer and Technical Lead. I design, build and harden AI systems, apps and websites, and I answer my own email.</p></div></div></section>
@@ -490,7 +504,7 @@ def page_about():
 ''' + cta() + footer()
 
 def page_faq():
-    title = "AI Chatbot and Automation FAQ · Null Overflow"
+    title = "AI Chatbot, Automation and Cost FAQ · Null Overflow"
     desc = "Answers to common questions about AI chatbots, RAG, n8n automation, document AI, CCTV theft detection, data safety, cost drivers and timelines."
     import re
     ent = []; body = []; i = 0
@@ -500,8 +514,8 @@ def page_faq():
             i += 1; items.append(faq_item(i, it["q"], it["a"], i==1))
             ent.append({"@type":"Question","name":it["q"],"acceptedAnswer":{"@type":"Answer","text":re.sub("<[^>]+>","",it["a"])}})
         body.append(f'<h2 class="faq-group-h">{e(g["group"])}</h2><div class="faq">{"".join(items)}</div>')
-    ld = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":ent}
-    return head(title, desc, "/faq/", f'<script type="application/ld+json">{json.dumps(ld)}</script>') + header("/faq/") + f'''
+    ld = {"@type":"FAQPage","@id":SITE+"/faq/#faq","mainEntity":ent}
+    return head(title, desc, "/faq/", crumbs=[("Home","/"),("FAQ","/faq/")], items=[ld]) + header("/faq/") + f'''
 <section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / FAQ</p>
  <h1>Questions,<span class="serif">answered.</span></h1>
  <div class="sub"><p>Direct answers to what businesses ask before starting an AI chatbot, RAG, automation, computer vision or ML project. Not covered? Email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></div></section>
@@ -509,9 +523,9 @@ def page_faq():
 ''' + cta() + footer()
 
 def page_contact():
-    title = "Contact Null Overflow for an AI/ML Project"
+    title = "Contact Null Overflow: Start a Web, App or AI/ML Project"
     desc = "Start an AI/ML project with Null Overflow. Email the problem, the data and systems involved, and your timeline for a direct reply. No forms, no auto-pricing."
-    return head(title, desc, "/contact/") + header("/contact/") + f'''
+    return head(title, desc, "/contact/", crumbs=[("Home","/"),("Contact","/contact/")]) + header("/contact/") + f'''
 <section class="phero lime" data-hdr style="border-bottom:0"><div class="wrap"><p class="crumb"><a href="/">Home</a> / Contact</p>
  <h1>Let’s<span class="serif">talk.</span></h1>
  <div class="sub"><p>Tell me what you're building. Email is the best first contact: no form, no automated pricing.</p><a class="btn" href="mailto:{EMAIL}">{EMAIL} {ARROW}</a></div></div></section>
@@ -529,10 +543,10 @@ def fmt_date(d):
     return datetime.date.fromisoformat(d).strftime("%b %d, %Y")
 
 def page_blog():
-    title = "AI/ML Engineering Blog · Null Overflow Lab"
+    title = "AI and ML Engineering Blog: Field Notes · Null Overflow"
     desc = "Field notes from the Null Overflow bench: RAG permissions, evals, embedding drift, tool calling, latency budgets and computer vision pilots."
     items = "".join(f'<a href="/lab/blog/{p["slug"]}/"><span class="date">{fmt_date(p["date"])}</span><div><h3>{e(p["title"])}</h3><p>{e(p["dek"])}</p></div>{ARROW}</a>' for p in POSTS)
-    return head(title, desc, "/lab/blog/") + header("/lab/") + f"""
+    return head(title, desc, "/lab/blog/", crumbs=[("Home","/"),("Lab","/lab/"),("Blog","/lab/blog/")]) + header("/lab/") + f"""
 <section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/lab/">Lab</a> / Blog</p>
  <h1>Field<span class="serif">notes.</span></h1>
  <div class="sub"><p>Short, practical notes from building production AI: what broke, what fixed it, and what to measure.</p><a class="btn" href="/lab/">Play the labs {ARROW}</a></div></div></section>
@@ -542,14 +556,14 @@ def page_blog():
 def page_post(i):
     p = POSTS[i]
     title = f'{p["title"]} · Null Overflow Lab'
-    ld = {"@context":"https://schema.org","@type":"BlogPosting","headline":p["title"],"description":p["dek"],"datePublished":p["date"],
-          "author":{"@type":"Person","name":"Rudhvish Patel","url":SITE+"/about/"},"publisher":{"@type":"Organization","name":"Null Overflow"},
+    ld = {"@type":"BlogPosting","headline":p["title"],"description":p["dek"],"datePublished":p["date"],
+          "author":{"@type":"Person","name":"Rudhvish Patel","url":SITE+"/about/"},"publisher":{"@id":SITE+"/#org"},
           "mainEntityOfPage":SITE+f'/lab/blog/{p["slug"]}/'}
     words = len(re.sub("<[^>]+>"," ",p["body"]).split())
     lab = next((l for l in LABS if l[0]==p["lab"]), None)
-    side = f'<a class="lab" href="/lab/{lab[0]}/" style="margin-top:32px"><div class="shot"><img src="/assets/img/lab{lab[0]}-d.webp" width="1200" height="750" alt="" loading="lazy"><span class="tag"><i></i>Try it</span></div><div class="row"><span class="n">{lab[0]}</span><div><h3>{e(lab[1])}</h3><p>{e(lab[2])}</p></div><span class="play">{ARROW}</span></div></a>' if lab else ""
+    side = f'<a class="lab" href="/lab/{lab[0]}/" style="margin-top:32px"><div class="shot"><img src="/assets/img/lab{lab[0]}-d.webp" width="1200" height="750" alt="Screenshot of the {e(lab[1])} interactive lab" loading="lazy"><span class="tag"><i></i>Try it</span></div><div class="row"><span class="n">{lab[0]}</span><div><h3>{e(lab[1])}</h3><p>{e(lab[2])}</p></div><span class="play">{ARROW}</span></div></a>' if lab else ""
     nxt = POSTS[(i+1) % len(POSTS)]
-    return head(title, p["dek"], f'/lab/blog/{p["slug"]}/', f'<script type="application/ld+json">{json.dumps(ld)}</script>') + header("/lab/") + f"""
+    return head(title, p["dek"], f'/lab/blog/{p["slug"]}/', crumbs=[("Home","/"),("Lab","/lab/"),("Blog","/lab/blog/"),(p["title"],f'/lab/blog/{p["slug"]}/')], items=[ld]) + header("/lab/") + f"""
 <section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/lab/">Lab</a> / <a href="/lab/blog/">Blog</a></p>
  <h1 class="post-h">{e(p["title"])}</h1>
  <div class="sub"><p>{e(p["dek"])}</p><p class="eyebrow">{fmt_date(p["date"])} · {max(1,round(words/220))} min read · Rudhvish Patel</p></div></div></section>
@@ -632,6 +646,7 @@ def page_lab_game(n):
     headpart = headpart.replace('<meta name="theme-color" content="#050805"/>','<meta name="theme-color" content="#F2F0E7"/>')
     headpart = headpart.replace('href="/favicon.ico"','href="/favicon.ico?v=2"').replace('href="/icon-32.png"','href="/icon-v2-32.png"').replace('href="/apple-touch-icon.png"','href="/apple-touch-icon-v2.png"').replace('href="/site.webmanifest"','href="/site.webmanifest?v=2"')
     headpart += '<link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/lab-shell.css?v=3">\n'
+    headpart += ld_script(f"/lab/{n}/", [("Home","/"),("Lab","/lab/"),(LABS[[l[0] for l in LABS].index(n)][1], f"/lab/{n}/")]) + "\n"
     top = f"""<body>
 <div class="ns ns-top">
 <a class="skip" href="#main">Skip to the game</a>
@@ -655,6 +670,100 @@ def page_lab_game(n):
 """ + footer().replace("</main>\n","",1).replace('<script src="/assets/site.js?v=2" defer></script>','</div>\n<script src="/assets/site.js?v=2" defer></script>')
     return headpart + "</head>\n" + top + mainpart + bottom
 
+
+def page_service(sid):
+    s = SVC[sid]; d = SVCD[sid]
+    gi, g = next((i,g) for i,g in enumerate(GROUPS) if sid in g[3])
+    path = f"/services/{sid}/"
+    service_ld = {"@type":"Service","@id":SITE+path+"#service","name":s["title"],"serviceType":s["title"],"description":d["seo_desc"],
+                  "provider":{"@id":SITE+"/#org"},"areaServed":"Worldwide","url":SITE+path}
+    faq_ld = {"@type":"FAQPage","@id":SITE+path+"#faq","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in d["faqs"]]}
+    crumbs = [("Home","/"),("Services","/services/"),(s["title"],path)]
+    others = [x for x in g[3] if x != sid] or [x for x in ["ai-readiness","llm-rag","web-apps"] if x != sid][:2]
+    def lst(items): return "".join(f'<div><b>{i+1:02d}</b><div><p style="font-size:17px;color:var(--ink)">{e(t)}</p></div></div>' for i,t in enumerate(items))
+    steps = "".join(f'<div><b>{i+1:02d}</b><div><h3>{e(t)}</h3><p>{e(p)}</p></div></div>' for i,(t,p) in enumerate(STEPS))
+    faqs = "".join(f'<div><b>Q{i+1}</b><div><h3>{e(q)}</h3><p>{e(a)}</p></div></div>' for i,(q,a) in enumerate(d["faqs"]))
+    rel = "".join(f'<a class="btn ghost sm" href="/services/{x}/">{e(SVC[x]["title"])} {ARROW}</a> ' for x in others)
+    return head(d["seo_title"], d["seo_desc"], path, crumbs=crumbs, items=[service_ld, faq_ld]) + header("/services/") + f"""
+<section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/services/">Services</a> / {e(s["title"])}</p>
+ <h1 class="post-h">{e(s["title"])}</h1>
+ <div class="sub"><p>{e(s["problem"])}</p><a class="btn" href="mailto:{EMAIL}?subject={e(s["title"])}">Ask about this {ARROW}</a></div></div></section>
+<section class="sec"><div class="wrap two"><div><p class="eyebrow">What it is</p></div>
+ <div class="prose rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">What {e(s["title"].lower())} means here</h2><p>{e(s["approach"])}</p><p><strong>What you get:</strong> {e(s["deliverable"])}</p></div></div></section>
+<section class="sec sand"><div class="wrap two"><div><p class="eyebrow">Who it's for</p></div>
+ <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Who it's for</h2><div class="tl">{lst(d["who"])}</div></div></div></section>
+<section class="sec"><div class="wrap two"><div><p class="eyebrow">How we work</p></div>
+ <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">How we work</h2><div class="tl">{steps}</div></div></div></section>
+<section class="sec sand"><div class="wrap two"><div><p class="eyebrow">Typical timeline</p></div>
+ <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Typical timeline</h2><div class="tl">{lst(d["timeline"])}<p class="muted" style="margin-top:16px">{e(STAGED)}</p></div></div></div></section>
+<section class="sec"><div class="wrap two"><div><p class="eyebrow">Tech stack</p></div>
+ <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Tech stack</h2><div class="stack">{"".join(f"<span>{e(t)}</span>" for t in s["tags"])}</div></div></div></section>
+<section class="sec sand" aria-labelledby="faq-h"><div class="wrap two"><div><p class="eyebrow">FAQ</p></div>
+ <div class="rv"><h2 class="h2" id="faq-h" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Questions clients ask</h2><div class="tl">{faqs}</div></div></div></section>
+<section class="sec"><div class="wrap"><p class="eyebrow" style="margin-bottom:16px">Related services</p><div>{rel}<a class="btn sm" href="/services/">All services {ARROW}</a></div></div></section>
+""" + cta() + footer()
+
+ROBOTS = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n"
+
+HTACCESS = r"""# Null Overflow — generated by _build/build.py. Edit there, not here.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Force HTTPS and the canonical host (www -> non-www) in one hop
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://null-overflow.com%{REQUEST_URI} [L,R=301]
+  # Old URLs
+  RewriteRule ^capabilities/?$ /services/ [L,R=301]
+  # Static site: real files and folders are served as-is; unknown paths fall to the 404 page (no SPA fallback, so no soft-404s)
+</IfModule>
+
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/xml application/javascript application/json application/xml image/svg+xml application/manifest+json
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript application/json application/xml image/svg+xml application/manifest+json
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # Assets referenced with ?v= or hashed names: cache for a year
+  <FilesMatch "\.(css|js|woff2?|webp|png|jpg|jpeg|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # HTML and crawl files: always revalidate
+  <FilesMatch "\.(html|xml|txt|webmanifest)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+"""
+
+def write_sitemap(urls):
+    """lastmod = the date a page's built HTML last changed (tracked in _build/lastmod.json)."""
+    store_p = ROOT/"_build"/"lastmod.json"
+    store = json.loads(store_p.read_text()) if store_p.exists() else {}
+    today = datetime.date.today().isoformat()
+    for u in urls:
+        f = ROOT/(u.strip("/")+"/index.html" if u != "/" else "index.html")
+        h = hashlib.sha1(f.read_bytes()).hexdigest()
+        if store.get(u,{}).get("hash") != h: store[u] = {"hash":h,"date":today}
+    store_p.write_text(json.dumps(store, indent=1, sort_keys=True))
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+          "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{store[u]['date']}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+
 def page_redirect(to):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="{SITE}{to}"><meta http-equiv="refresh" content="0; url={to}"><meta name="robots" content="noindex"></head><body><p>This page moved to <a href="{to}">{to}</a>.</p></body></html>'''
 
@@ -675,6 +784,10 @@ if __name__ == "__main__":
     for l in LABS: write(f"lab/{l[0]}/index.html", page_lab_game(l[0]))
     css = (ROOT/"assets"/"site.css").read_text()
     write("assets/lab-shell.css", prefix_css(css) + LAB_SHELL_EXTRA)
-    urls = ["/","/work/","/services/","/lab/","/about/","/faq/","/contact/","/lab/blog/"] + [f'/lab/blog/{p["slug"]}/' for p in POSTS] + [f"/lab/{l[0]}/" for l in LABS]
-    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+    for sid in SVC: write(f"services/{sid}/index.html", page_service(sid))
+    urls = ["/","/work/","/services/"] + [f"/services/{sid}/" for g in GROUPS for sid in g[3]] + ["/lab/","/about/","/faq/","/contact/","/lab/blog/"] + [f'/lab/blog/{p["slug"]}/' for p in POSTS] + [f"/lab/{l[0]}/" for l in LABS]
+    write_sitemap(urls)
+    write("robots.txt", ROBOTS)
+    write(".htaccess", HTACCESS)
+    if ASK: print("Open questions for Rudhvish (not on site):", *ASK, sep="\n - ")
     print("built")

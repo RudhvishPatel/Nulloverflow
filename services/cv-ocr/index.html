@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Vision and OCR Pipelines on AWS · Null Overflow</title>
+<meta name="description" content="Computer vision and OCR from dataset to deployed inference: labeling strategy, YOLO and OCR model choice, latency budgets and AWS packaging as one system.">
+<link rel="canonical" href="https://null-overflow.com/services/cv-ocr/">
+<meta name="theme-color" content="#DCE87A">
+<meta property="og:site_name" content="Null Overflow"><meta property="og:type" content="website">
+<meta property="og:url" content="https://null-overflow.com/services/cv-ocr/"><meta property="og:title" content="Computer Vision and OCR Pipelines on AWS · Null Overflow"><meta property="og:description" content="Computer vision and OCR from dataset to deployed inference: labeling strategy, YOLO and OCR model choice, latency budgets and AWS packaging as one system.">
+<meta property="og:image" content="https://null-overflow.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Computer Vision and OCR Pipelines on AWS · Null Overflow"><meta name="twitter:description" content="Computer vision and OCR from dataset to deployed inference: labeling strategy, YOLO and OCR model choice, latency budgets and AWS packaging as one system.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/icon-v2-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon-v2.png"><link rel="manifest" href="/site.webmanifest?v=2">
+<link rel="preload" href="/assets/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<script>document.documentElement.className='js'</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://null-overflow.com/#org", "name": "Null Overflow", "url": "https://null-overflow.com/", "email": "contact@null-overflow.com", "logo": "https://null-overflow.com/icon-512.png", "founder": {"@id": "https://null-overflow.com/#rudhvish"}, "description": "AI/ML studio: web and app development, AI integration, machine learning and data analysis."}, {"@type": "WebSite", "@id": "https://null-overflow.com/#website", "url": "https://null-overflow.com/", "name": "Null Overflow", "publisher": {"@id": "https://null-overflow.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://null-overflow.com/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://null-overflow.com/services/"}, {"@type": "ListItem", "position": 3, "name": "Computer vision / OCR", "item": "https://null-overflow.com/services/cv-ocr/"}]}, {"@type": "Service", "@id": "https://null-overflow.com/services/cv-ocr/#service", "name": "Computer vision / OCR", "serviceType": "Computer vision / OCR", "description": "Computer vision and OCR from dataset to deployed inference: labeling strategy, YOLO and OCR model choice, latency budgets and AWS packaging as one system.", "provider": {"@id": "https://null-overflow.com/#org"}, "areaServed": "Worldwide", "url": "https://null-overflow.com/services/cv-ocr/"}, {"@type": "FAQPage", "@id": "https://null-overflow.com/services/cv-ocr/#faq", "mainEntity": [{"@type": "Question", "name": "Can you take us from raw images to a working model?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The whole loop is owned as one system: labeling strategy, model selection (YOLO or OCR), latency budgets and AWS packaging."}}, {"@type": "Question", "name": "Have you built this kind of system before?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Past work includes a road-sign detection and OCR pipeline shipped as one AWS system, shown on the work page."}}, {"@type": "Question", "name": "Can it handle both batch jobs and real-time requests?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Inference services are delivered with batch and online paths."}}, {"@type": "Question", "name": "What happens with bad or unreadable frames?", "acceptedAnswer": {"@type": "Answer", "text": "The services include ops hooks for bad frames so they are flagged rather than silently producing wrong output."}}]}]}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr">
+ <div class="wrap">
+  <a class="logo" href="/" aria-label="Null Overflow home">Null<span class="o">Ø</span>verflow<span class="dot">.</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu +</button>
+  <nav class="nav" id="nav" aria-label="Main"><a href="/work/">Work</a><a href="/services/" aria-current="page">Services</a><a href="/lab/">Lab</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a class="btn sm" href="/contact/">Let’s talk</a></nav>
+ </div>
+</header>
+<main id="main">
+
+<section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/services/">Services</a> / Computer vision / OCR</p>
+ <h1 class="post-h">Computer vision / OCR</h1>
+ <div class="sub"><p>Detection and document pipelines stall between dataset design and shippable inference.</p><a class="btn" href="mailto:contact@null-overflow.com?subject=Computer vision / OCR">Ask about this <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></div></section>
+<section class="sec"><div class="wrap two"><div><p class="eyebrow">What it is</p></div>
+ <div class="prose rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">What computer vision / ocr means here</h2><p>Own the loop: labeling strategy, model selection (YOLO/OCR), latency budgets, and AWS packaging as one system.</p><p><strong>What you get:</strong> Inference services with measured accuracy, batch + online paths, and ops hooks for bad frames.</p></div></div></section>
+<section class="sec sand"><div class="wrap two"><div><p class="eyebrow">Who it's for</p></div>
+ <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Who it's for</h2><div class="tl"><div><b>01</b><div><p style="font-size:17px;color:var(--ink)">Teams stuck between a dataset and a model that runs in production</p></div></div><div><b>02</b><div><p style="font-size:17px;color:var(--ink)">Products that need detection or text reading in images and video</p></div></div><div><b>03</b><div><p style="font-size:17px;color:var(--ink)">Companies that want batch and real-time inference from one system</p></div></div></div></div></div></section>
+<section class="sec"><div class="wrap two"><div><p class="eyebrow">How we work</p></div>
+ <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">How we work</h2><div class="tl"><div><b>01</b><div><h3>Talk it through</h3><p>Email the problem, the data and systems involved, and your timeline. You get a direct reply from me, not a sales funnel.</p></div></div><div><b>02</b><div><h3>Written plan</h3><p>A short readiness review: what to build first, what to skip, the cost drivers, build vs buy. You approve it before any build starts.</p></div></div><div><b>03</b><div><h3>Pilot, then build</h3><p>A narrow slice first, measured on your own data. Production rollout only once the pilot hits the agreed accuracy and cost.</p></div></div><div><b>04</b><div><h3>Launch &amp; watch</h3><p>Monitoring that pages a person, drift and cost tracking, retraining loops, and regression tests so quality doesn&#x27;t slide.</p></div></div></div></div></div></section>
+<section class="sec sand"><div class="wrap two"><div><p class="eyebrow">Typical timeline</p></div>
+ <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Typical timeline</h2><div class="tl"><div><b>01</b><div><p style="font-size:17px;color:var(--ink)">Labeling strategy and dataset design</p></div></div><div><b>02</b><div><p style="font-size:17px;color:var(--ink)">Model selection and evaluation against a latency budget</p></div></div><div><b>03</b><div><p style="font-size:17px;color:var(--ink)">Packaging on AWS with batch and online paths and monitoring</p></div></div><p class="muted" style="margin-top:16px">There is no standard timeline; duration is set in the written plan once scope is clear.</p></div></div></div></section>
+<section class="sec"><div class="wrap two"><div><p class="eyebrow">Tech stack</p></div>
+ <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Tech stack</h2><div class="stack"><span>YOLO</span><span>OpenCV</span><span>OCR</span><span>PyTorch</span><span>AWS</span><span>Docker</span></div></div></div></section>
+<section class="sec sand" aria-labelledby="faq-h"><div class="wrap two"><div><p class="eyebrow">FAQ</p></div>
+ <div class="rv"><h2 class="h2" id="faq-h" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Questions clients ask</h2><div class="tl"><div><b>Q1</b><div><h3>Can you take us from raw images to a working model?</h3><p>Yes. The whole loop is owned as one system: labeling strategy, model selection (YOLO or OCR), latency budgets and AWS packaging.</p></div></div><div><b>Q2</b><div><h3>Have you built this kind of system before?</h3><p>Yes. Past work includes a road-sign detection and OCR pipeline shipped as one AWS system, shown on the work page.</p></div></div><div><b>Q3</b><div><h3>Can it handle both batch jobs and real-time requests?</h3><p>Yes. Inference services are delivered with batch and online paths.</p></div></div><div><b>Q4</b><div><h3>What happens with bad or unreadable frames?</h3><p>The services include ops hooks for bad frames so they are flagged rather than silently producing wrong output.</p></div></div></div></div></div></section>
+<section class="sec"><div class="wrap"><p class="eyebrow" style="margin-bottom:16px">Related services</p><div><a class="btn ghost sm" href="/services/theft-detection/">Theft &amp; loss detection <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a> <a class="btn ghost sm" href="/services/anomaly/">Anomaly &amp; fraud detection <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a> <a class="btn sm" href="/services/">All services <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></div></section>
+<section class="cta" aria-labelledby="cta-h">
+ <div class="wrap">
+  <p class="eyebrow">Contact Null Overflow</p>
+  <a class="big" href="mailto:contact@null-overflow.com" style="text-decoration:none">
+   <h2 id="cta-h">Let’s<span class="serif">talk.</span></h2>
+   <span class="arr"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+  </a>
+  <div class="small">
+   <p>An AI system, an app, a website, or a written plan for which one you need.<br>Tell me the problem, the data involved and your timeline. No forms, no auto-pricing.</p>
+   <div class="r"><a class="btn ghost sm" href="mailto:contact@null-overflow.com">Email me <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a><p>or write to <a class="mail" href="mailto:contact@null-overflow.com">contact@null-overflow.com</a></p></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="ftr">
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="/">Null<span class="o">Ø</span>verflow<span class="dot">.</span></a>
+   <div>AI/ML studio: production AI, apps and websites.<br>Led by Rudhvish Patel.</div>
+   <div><a href="mailto:contact@null-overflow.com">contact@null-overflow.com</a><br>Inquiry only · scope set per project</div>
+  </div>
+  <nav aria-label="Footer"><a href="/work/">Work</a><a href="/services/">Services</a><a href="/lab/">Lab</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/lab/blog/">Lab blog</a><a href="/contact/">Contact</a></nav>
+  <p class="copy">© 2026 Null Overflow</p>
+  <div class="mark" aria-hidden="true">NullØverflow<span class="sq"></span></div>
+ </div>
+</footer>
+<script src="/assets/site.js?v=2" defer></script>
+</body>
+</html>

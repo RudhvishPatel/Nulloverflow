@@ -1,0 +1,174 @@
+{
+ "/": {
+  "date": "2026-12-12",
+  "hash": "051c85d770f4d8cc23e4f15f74ad209917aecb24"
+ },
+ "/about/": {
+  "date": "2026-12-12",
+  "hash": "8bfb3c92d2373023c010a026d2de8f0189e6c393"
+ },
+ "/contact/": {
+  "date": "2026-12-12",
+  "hash": "17b45c140b4b58080cd661826798b0f8fe51bc41"
+ },
+ "/faq/": {
+  "date": "2026-12-12",
+  "hash": "36088d50de8282d1839d12de92745c8d8270e8b7"
+ },
+ "/lab/": {
+  "date": "2026-12-12",
+  "hash": "4c81e4d397fa738d9eeb15904550a3610386737f"
+ },
+ "/lab/01/": {
+  "date": "2026-12-12",
+  "hash": "50b4aa64f0f09f59635a626468f138296edf0384"
+ },
+ "/lab/02/": {
+  "date": "2026-12-12",
+  "hash": "f92a3cd6e8585a1bac1cd1257adcadabed043421"
+ },
+ "/lab/03/": {
+  "date": "2026-12-12",
+  "hash": "b04ba69ed934df30f73495e91cebe1e7cfd3c0c0"
+ },
+ "/lab/04/": {
+  "date": "2026-12-12",
+  "hash": "49e03f527fa65e1a0b9f333f1aa536f067f0c02a"
+ },
+ "/lab/05/": {
+  "date": "2026-12-12",
+  "hash": "0426370300b7e3691bd78f9ac2dd79cc37e0484b"
+ },
+ "/lab/06/": {
+  "date": "2026-12-12",
+  "hash": "08b07a32a5e2aa4e416427908ecc074bb721b2a8"
+ },
+ "/lab/07/": {
+  "date": "2026-12-12",
+  "hash": "7b71599d6e865601f59276e4a61cc072e05951f4"
+ },
+ "/lab/08/": {
+  "date": "2026-12-12",
+  "hash": "6d3a193e59e0012f66aa9f8fc2b651eb84c857e2"
+ },
+ "/lab/09/": {
+  "date": "2026-12-12",
+  "hash": "0f2b9e7e72bbecd57eaa21f6add6c8876550d2e5"
+ },
+ "/lab/10/": {
+  "date": "2026-12-12",
+  "hash": "8e235485b66fbc9fa5b1e0807fcdeb57ee16fbc0"
+ },
+ "/lab/11/": {
+  "date": "2026-12-12",
+  "hash": "ec272133d8dd2a53c62261518b4651fb80b5d543"
+ },
+ "/lab/12/": {
+  "date": "2026-12-12",
+  "hash": "6e742b582ce28e96d1cc990577e461d416994886"
+ },
+ "/lab/blog/": {
+  "date": "2026-12-12",
+  "hash": "15b753a7075298e20cb9bf12f3dbb16edd7a16db"
+ },
+ "/lab/blog/calibration-loops-for-genai/": {
+  "date": "2026-12-12",
+  "hash": "a8c61bff2bc3471fae1e9b391b2d3853b72e03d2"
+ },
+ "/lab/blog/embedding-drift-on-crt-time/": {
+  "date": "2026-12-12",
+  "hash": "5535956f6cb280c175b0d745fac4cf24c2a979ab"
+ },
+ "/lab/blog/eval-harnesses-that-fit-in-a-terminal/": {
+  "date": "2026-12-12",
+  "hash": "436c6e46c6c2dec52c3d9f2af23482692cc11793"
+ },
+ "/lab/blog/latency-budgets-as-product-copy/": {
+  "date": "2026-12-12",
+  "hash": "cef482d24d0875a76c206ff48cab107d1936ba15"
+ },
+ "/lab/blog/rag-that-respects-permissions/": {
+  "date": "2026-12-12",
+  "hash": "838a9da05e68aa1d0616c56062e00bc3f0abf663"
+ },
+ "/lab/blog/tool-calling-without-the-circus/": {
+  "date": "2026-12-12",
+  "hash": "291dddcd12783e9364c3111e23db581f6d869d14"
+ },
+ "/lab/blog/what-a-theft-detection-pilot-measures/": {
+  "date": "2026-12-12",
+  "hash": "7d75723a4f1199aaf0e066c13a0f73f41fee8b01"
+ },
+ "/services/": {
+  "date": "2026-12-12",
+  "hash": "9a99fc493244dd066750411bcb99a7e685ec3a83"
+ },
+ "/services/agents/": {
+  "date": "2026-12-12",
+  "hash": "1757b00112a609eebfe312f5c8388120b1a17f24"
+ },
+ "/services/ai-readiness/": {
+  "date": "2026-12-12",
+  "hash": "bead5484f49690a6b41b9d354e7812d3d91fd22e"
+ },
+ "/services/anomaly/": {
+  "date": "2026-12-12",
+  "hash": "31d6094f401002350c8f8f78dd0128bf504827bb"
+ },
+ "/services/applied-research/": {
+  "date": "2026-12-12",
+  "hash": "25cf29ccce29c93d67fae5593762ef57bcb844be"
+ },
+ "/services/cv-ocr/": {
+  "date": "2026-12-12",
+  "hash": "f221d2ea55610af4d73d469a4fc9073a66a9ca0b"
+ },
+ "/services/data-platforms/": {
+  "date": "2026-12-12",
+  "hash": "19a3169c936df5a2b75f61a7ae6aa6220b3d4d66"
+ },
+ "/services/documents/": {
+  "date": "2026-12-12",
+  "hash": "0c0d1965de1462fb076fc77ae9bb5fb6755fe63c"
+ },
+ "/services/llm-rag/": {
+  "date": "2026-12-12",
+  "hash": "f7a30677b03b0595297e2f65c1bbf0ad85f998a5"
+ },
+ "/services/llm-security/": {
+  "date": "2026-12-12",
+  "hash": "7f600a8f334318099851b5469c6b679ec0ae434d"
+ },
+ "/services/ml-engineering/": {
+  "date": "2026-12-12",
+  "hash": "9e156aa4ea814afa54264b031ab50415e896a8d7"
+ },
+ "/services/multilingual-chatbots/": {
+  "date": "2026-12-12",
+  "hash": "20d157f654e90e4e16ce15f9ac8299aaa282fdd2"
+ },
+ "/services/n8n/": {
+  "date": "2026-12-12",
+  "hash": "2f8db0de7fe169e5a5610cca13a9426a3e063f22"
+ },
+ "/services/recs-forecasting/": {
+  "date": "2026-12-12",
+  "hash": "49fcaa1185401ffda52969eb9ba8be29ed6c77a6"
+ },
+ "/services/theft-detection/": {
+  "date": "2026-12-12",
+  "hash": "8cdb5bcc3cff215ec3a9fb49d77bfdabec234aaa"
+ },
+ "/services/web-apps/": {
+  "date": "2026-12-12",
+  "hash": "53e8d19bf77d51de5c0ba157f3f0f900ff830277"
+ },
+ "/services/workflow-automation/": {
+  "date": "2026-12-12",
+  "hash": "27c67da9f011b13bab84de06730cc3b556689e9e"
+ },
+ "/work/": {
+  "date": "2026-12-12",
+  "hash": "943d1bb3eb93a1f8bc55f744445719a8fead4efc"
+ }
+}
