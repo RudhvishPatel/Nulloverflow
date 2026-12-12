@@ -1,0 +1,49 @@
+# Null Overflow
+
+> Null Overflow is a studio led by Rudhvish Patel (AI/ML Engineer and Technical Lead, MS Computer Science in AI from DePaul University) that builds websites, web and mobile apps, AI integrations (chatbots, RAG, agents, automation), machine learning systems and data analysis for businesses. Offices in Chicago, USA and Ahmedabad, India. Contact: contact@null-overflow.com.
+
+Delivery is fast: typical first scopes ship in days to a few weeks (see each service). Scope is set per project; there is no public price list.
+
+## Services
+- [LLM & RAG systems](https://null-overflow.com/services/llm-rag/): Production LLM and RAG chatbots that answer from your documents with citations, respect user permissions and pass evaluation gates before they ship. Typical timeline: Pilot in 1–2 weeks; production in 2–4 weeks.
+- [Multilingual chatbots](https://null-overflow.com/services/multilingual-chatbots/): Multilingual AI chatbots for your website and WhatsApp that reply in each customer's language, hand off to a person with the transcript, tested per language. Typical timeline: First language and channel live in 1–2 weeks.
+- [AI agents with guardrails](https://null-overflow.com/services/agents/): AI agents that update your CRM, send emails and take real actions safely, with least-privilege tools, human approval on irreversible steps and full audit logs. Typical timeline: First guarded agent live in 1–3 weeks.
+- [n8n automation](https://null-overflow.com/services/n8n/): Documented, monitored n8n workflows, self-hosted or cloud, with credentials kept out of workflows, error handling, git versioning and a handover to your team. Typical timeline: First workflows live in 3–7 days.
+- [Workflow automation](https://null-overflow.com/services/workflow-automation/): Automate leads, invoices and approvals across your CRM, SAP or ERP, email and spreadsheets, with failure alerts, an owner and approval on risky steps. Typical timeline: First automated flow live in 1–2 weeks.
+- [Document processing](https://null-overflow.com/services/documents/): OCR plus LLM extraction that turns invoices, forms and PDFs into structured records, validated against your system with a review queue for uncertain fields. Typical timeline: Pilot on your documents in 1–2 weeks.
+- [Theft & loss detection](https://null-overflow.com/services/theft-detection/): Computer vision on your existing IP cameras that alerts staff to restricted-zone entry, after-hours motion, loitering and item removal. Privacy-first. Typical timeline: Camera pilot running in 1–2 weeks.
+- [Computer vision / OCR](https://null-overflow.com/services/cv-ocr/): Computer vision and OCR from dataset to deployed inference: labeling strategy, YOLO and OCR model choice, latency budgets and AWS packaging as one system. Typical timeline: Working model and service in 2–4 weeks.
+- [Anomaly & fraud detection](https://null-overflow.com/services/anomaly/): Anomaly and fraud detection that combines rules with ML models, scores events in near real time and sends the riskiest to a review queue sized to your team. Typical timeline: Scoring service and review queue in 2–4 weeks.
+- [ML engineering & MLOps](https://null-overflow.com/services/ml-engineering/): Take models from notebook to production on AWS SageMaker with feature contracts, shadow traffic, monitoring that pages a person, cost limits and retrain loops. Typical timeline: Model in production in 1–3 weeks.
+- [Data & analytics platforms](https://null-overflow.com/services/data-platforms/): Data analysis foundations: validated ingestion, quality gates, lineage and freshness SLAs, so SAP and analytics data is trusted and ML gets reproducible inputs. Typical timeline: First trusted pipelines in 2–3 weeks.
+- [Recommendations & forecasting](https://null-overflow.com/services/recs-forecasting/): Recommendation and forecasting models built around your real constraint, such as stock, margin or learning order, evaluated offline and A/B tested live. Typical timeline: Offline model in 2–3 weeks; live A/B test after.
+- [Applied research](https://null-overflow.com/services/applied-research/): Applied ML research designed to ship: metrics, compute limits and failure modes set up front, ending in a paper or a prototype ready to build on. Typical timeline: Study and prototype in 4–8 weeks.
+- [LLM security & red-teaming](https://null-overflow.com/services/llm-security/): Test your chatbot or AI agent for prompt injection, data leakage and risky tool access against the OWASP LLM Top 10, with fixes and a CI regression suite. Typical timeline: Test and findings report in 1–2 weeks.
+- [AI readiness review](https://null-overflow.com/services/ai-readiness/): A short, fixed-scope AI readiness review of your ideas, data, budget and risk, ending in a written plan: what to build first, what to skip, build or buy. Typical timeline: Written plan in 3–5 working days.
+- [AI & tech training workshops](https://null-overflow.com/services/training-workshops/): Hands-on AI, machine learning, cloud and digital strategy workshops for teams, built around your own tools and examples and the interactive labs on this site. Typical timeline: Workshops of 1–3 days, scheduled within a week.
+- [Websites & web apps](https://null-overflow.com/services/web-apps/): Fast, findable websites, online stores and web apps for local and growing businesses, from booking and customer portals to CRMs, built with Next.js and React. Typical timeline: Website live in 1–2 weeks; web app in 2–4 weeks.
+- [Mobile apps](https://null-overflow.com/services/mobile-apps/): Cross-platform iOS and Android apps from one codebase with Flutter or React Native, a secure back end and API, and app store release handled for you. Typical timeline: First release in 3–6 weeks.
+- [Cloud & DevOps](https://null-overflow.com/services/cloud-devops/): Cloud deployment and migration on AWS, Azure or GCP, with Docker, Kubernetes and CI/CD pipelines, rebuildable infrastructure and cost tracking from day one. Typical timeline: Pipeline or migration in 1–2 weeks.
+- [Digital marketing & SEO](https://null-overflow.com/services/digital-marketing-seo/): SEO, local search and social media campaigns for businesses, with keyword research, technical fixes, content, analytics and lead tracking reported monthly. Typical timeline: SEO and campaigns set up in 1–2 weeks, then monthly.
+
+## Key pages
+- [Home](https://null-overflow.com/): overview, featured work and client sites
+- [Work](https://null-overflow.com/work/): client websites and apps, AI/ML systems and published research
+- [About Rudhvish Patel](https://null-overflow.com/about/): experience, credentials and current work
+- [FAQ](https://null-overflow.com/faq/): cost drivers, timelines, data safety, chatbots, automation, computer vision
+- [Contact](https://null-overflow.com/contact/): email contact@null-overflow.com; offices 220 N Green St, Chicago, IL 60607; 501, Solitaire Building, opp. Meghdoot Petrol Pump, Shahibag, Ahmedabad, Gujarat 380004
+
+## Lab and writing
+- [AI Lab](https://null-overflow.com/lab/): 12 free browser-based machine learning games
+- [RAG that respects permissions](https://null-overflow.com/lab/blog/rag-that-respects-permissions/): A company chatbot that can read everything will eventually tell someone something they were never allowed to see. Here is how to stop that at retrieval time, not in the prompt.
+- [What a CCTV theft-detection pilot should measure](https://null-overflow.com/lab/blog/what-a-theft-detection-pilot-measures/): Vendors quote accuracy. Store owners need to know how many real events get caught and how many pointless alerts their staff will have to wave away each shift.
+- [Calibration loops for GenAI product sense](https://null-overflow.com/lab/blog/calibration-loops-for-genai/): Why human-in-the-loop magnitude checks beat raw leaderboard chasing when shipping retrieval and tool-use stacks.
+- [Embedding drift, caught early](https://null-overflow.com/lab/blog/embedding-drift-on-crt-time/): Vector indexes age quietly. A short field note on monitoring centroid shift without drowning in dashboards.
+- [Eval harnesses that fit in a terminal](https://null-overflow.com/lab/blog/eval-harnesses-that-fit-in-a-terminal/): Small golden sets, deterministic seeds and readable failure traces: how to keep evals runnable on a laptop.
+- [Tool calling without the circus](https://null-overflow.com/lab/blog/tool-calling-without-the-circus/): Schema discipline, idempotent side effects, and a refusal path that does not invent arguments.
+- [Latency budgets as product copy](https://null-overflow.com/lab/blog/latency-budgets-as-product-copy/): If p95 is 4.2 seconds, the interface should say so. Treat timing as UX copy, not an infrastructure footnote.
+
+## Profiles
+- https://www.linkedin.com/in/rudhvish-patel
+- https://x.com/RudhvishP
+- https://github.com/RudhvishPatel

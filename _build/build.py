@@ -151,8 +151,15 @@ WEBSITE = {"@type":"WebSite","@id":SITE+"/#website","url":SITE+"/","name":"Null 
 def crumbs_ld(crumbs):
     return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":SITE+u} for i,(n,u) in enumerate(crumbs)]}
 
+def org_full():
+    o = dict(ORG)
+    o["knowsAbout"] = ["Web development","Mobile app development","AI integration","Large language models","Retrieval-augmented generation","AI agents","Workflow automation","Machine learning","Computer vision","Data analysis","MLOps","SEO"]
+    o["hasOfferCatalog"] = {"@type":"OfferCatalog","name":"Null Overflow services","itemListElement":[
+        {"@type":"Offer","itemOffered":{"@type":"Service","name":SVC[sid]["title"],"url":f"{SITE}/services/{sid}/"}} for g in GROUPS for sid in g[3]]}
+    return o
+
 def ld_script(path, crumbs=None, items=()):
-    g = [ORG, WEBSITE, PERSON] + ([crumbs_ld(crumbs)] if crumbs else []) + list(items)
+    g = [org_full(), WEBSITE, PERSON] + ([crumbs_ld(crumbs)] if crumbs else []) + list(items)
     return '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@graph":g}) + '</script>'
 
 def head(title, desc, path, extra="", crumbs=None, items=(), ogtype="website"):
@@ -690,31 +697,80 @@ def page_service(sid):
                   "provider":{"@id":SITE+"/#org"},"areaServed":"Worldwide","url":SITE+path}
     faq_ld = {"@type":"FAQPage","@id":SITE+path+"#faq","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in d["faqs"]]}
     crumbs = [("Home","/"),("Services","/services/"),(s["title"],path)]
+    today = datetime.date.today().isoformat()
+    short = f'{s["title"]} from Null Overflow: {s["approach"]} You get {s["deliverable"][0].lower()+s["deliverable"][1:]} Typical timeline: {WEEKS[sid]}.'
+    webpage = {"@type":"WebPage","@id":SITE+path,"url":SITE+path,"name":d["seo_title"],"description":short,"dateModified":today,
+               "author":{"@id":SITE+"/about/#rudhvish"},"publisher":{"@id":SITE+"/#org"},"about":{"@id":SITE+path+"#service"},"isPartOf":{"@id":SITE+"/#website"},
+               "speakable":{"@type":"SpeakableSpecification","cssSelector":["#in-short"]}}
     others = [x for x in g[3] if x != sid] or [x for x in ["ai-readiness","llm-rag","web-apps"] if x != sid][:2]
     def lst(items): return "".join(f'<div><b>{i+1:02d}</b><div><p style="font-size:17px;color:var(--ink)">{e(t)}</p></div></div>' for i,t in enumerate(items))
     steps = "".join(f'<div><b>{i+1:02d}</b><div><h3>{e(t)}</h3><p>{e(p)}</p></div></div>' for i,(t,p) in enumerate(STEPS))
     faqs = "".join(f'<div><b>Q{i+1}</b><div><h3>{e(q)}</h3><p>{e(a)}</p></div></div>' for i,(q,a) in enumerate(d["faqs"]))
     rel = "".join(f'<a class="btn ghost sm" href="/services/{x}/">{e(SVC[x]["title"])} {ARROW}</a> ' for x in others)
-    return head(d["seo_title"], d["seo_desc"], path, crumbs=crumbs, items=[service_ld, faq_ld]) + header("/services/") + f"""
+    return head(d["seo_title"], d["seo_desc"], path, crumbs=crumbs, items=[service_ld, faq_ld, webpage]) + header("/services/") + f"""
 <section class="phero lime" data-hdr><div class="wrap"><p class="crumb"><a href="/">Home</a> / <a href="/services/">Services</a> / {e(s["title"])}</p>
  <h1 class="post-h">{e(s["title"])}</h1>
  <div class="sub"><p>{e(s["problem"])}</p><a class="btn" href="mailto:{EMAIL}?subject={e(s["title"])}">Ask about this {ARROW}</a></div></div></section>
+<section class="sec" style="padding-bottom:0"><div class="wrap two"><div><p class="eyebrow">In short</p></div>
+ <div><p id="in-short" style="font-size:clamp(19px,1.6vw,23px);line-height:1.5;color:var(--ink)">{e(short)}</p>
+ <p class="muted" style="font-size:13px;margin-top:14px">By <a href="/about/">Rudhvish Patel</a>, AI/ML Engineer · Last updated <time datetime="{today}">{fmt_date(today)}</time></p></div></div></section>
 <section class="sec"><div class="wrap two"><div><p class="eyebrow">What it is</p></div>
- <div class="prose rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">What {e(s["title"].lower())} means here</h2><p>{e(s["approach"])}</p><p><strong>What you get:</strong> {e(s["deliverable"])}</p></div></div></section>
+ <div class="prose rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">What is included in {e(s["title"].lower())}?</h2><p>{e(s["approach"])}</p><p><strong>What you get:</strong> {e(s["deliverable"])}</p></div></div></section>
 <section class="sec sand"><div class="wrap two"><div><p class="eyebrow">Who it's for</p></div>
- <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Who it's for</h2><div class="tl">{lst(d["who"])}</div></div></div></section>
+ <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Who is it for?</h2><div class="tl">{lst(d["who"])}</div></div></div></section>
 <section class="sec"><div class="wrap two"><div><p class="eyebrow">How we work</p></div>
- <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">How we work</h2><div class="tl">{steps}</div></div></div></section>
+ <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">How does the work run?</h2><div class="tl">{steps}</div></div></div></section>
 <section class="sec sand"><div class="wrap two"><div><p class="eyebrow">Typical timeline</p></div>
- <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:12px">Typical timeline</h2><p style="font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:20px">{e(WEEKS[sid])}</p><div class="tl">{lst(d["timeline"])}<p class="muted" style="margin-top:16px">{e(STAGED)}</p></div></div></div></section>
+ <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:12px">How long does it take?</h2><p style="font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:20px">{e(WEEKS[sid])}</p><div class="tl">{lst(d["timeline"])}<p class="muted" style="margin-top:16px">{e(STAGED)}</p></div></div></div></section>
 <section class="sec"><div class="wrap two"><div><p class="eyebrow">Tech stack</p></div>
- <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Tech stack</h2><div class="stack">{"".join(f"<span>{e(t)}</span>" for t in s["tags"])}</div></div></div></section>
+ <div class="rv"><h2 class="h2" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Which technologies are used?</h2><div class="stack">{"".join(f"<span>{e(t)}</span>" for t in s["tags"])}</div></div></div></section>
 <section class="sec sand" aria-labelledby="faq-h"><div class="wrap two"><div><p class="eyebrow">FAQ</p></div>
  <div class="rv"><h2 class="h2" id="faq-h" style="font-size:clamp(28px,3vw,40px);margin-bottom:20px">Questions clients ask</h2><div class="tl">{faqs}</div></div></div></section>
 <section class="sec"><div class="wrap"><p class="eyebrow" style="margin-bottom:16px">Related services</p><div>{rel}<a class="btn sm" href="/services/">All services {ARROW}</a></div></div></section>
 """ + cta() + footer()
 
-ROBOTS = f"User-agent: *\nAllow: /\nDisallow: /404/\nDisallow: /404.html\n\nSitemap: {SITE}/sitemap.xml\n"
+AI_BOTS = ["GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Google-Extended","Applebot-Extended","Bingbot","CCBot"]
+ROBOTS = ("# Search engines and AI assistants are welcome to read and cite this site.\n"
+          "User-agent: *\nAllow: /\nDisallow: /404/\nDisallow: /404.html\n\n"
+          + "".join(f"User-agent: {b}\n" for b in AI_BOTS) + "Allow: /\nDisallow: /404/\nDisallow: /404.html\n\n"
+          + f"Sitemap: {SITE}/sitemap.xml\n")
+INDEXNOW_KEY = "85f9de349a67c92ffbecc0a6a6a6f812"
+
+def strip_tags(h): return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",h)).strip()
+
+def llms_txt(full=False):
+    L = ["# Null Overflow", "",
+         "> Null Overflow is a studio led by Rudhvish Patel (AI/ML Engineer and Technical Lead, MS Computer Science in AI from DePaul University) that builds websites, web and mobile apps, AI integrations (chatbots, RAG, agents, automation), machine learning systems and data analysis for businesses. Offices in Chicago, USA and Ahmedabad, India. Contact: "+EMAIL+".", "",
+         "Delivery is fast: typical first scopes ship in days to a few weeks (see each service). Scope is set per project; there is no public price list.", "",
+         "## Services"]
+    for g in GROUPS:
+        for sid in g[3]:
+            s_ = SVC[sid]; d = SVCD[sid]
+            L.append(f"- [{s_['title']}]({SITE}/services/{sid}/): {d['seo_desc']} Typical timeline: {WEEKS[sid]}.")
+    L += ["", "## Key pages",
+          f"- [Home]({SITE}/): overview, featured work and client sites",
+          f"- [Work]({SITE}/work/): client websites and apps, AI/ML systems and published research",
+          f"- [About Rudhvish Patel]({SITE}/about/): experience, credentials and current work",
+          f"- [FAQ]({SITE}/faq/): cost drivers, timelines, data safety, chatbots, automation, computer vision",
+          f"- [Contact]({SITE}/contact/): email {EMAIL}; offices " + "; ".join(f"{a['street']}, {a['city']}, {a['region']} {a['zip']}" for a in ADDRESSES),
+          "", "## Lab and writing",
+          f"- [AI Lab]({SITE}/lab/): 12 free browser-based machine learning games"]
+    L += [f"- [{p['title']}]({SITE}/lab/blog/{p['slug']}/): {p['dek']}" for p in POSTS]
+    L += ["", "## Profiles"] + [f"- {u}" for u in SAMEAS]
+    if full:
+        L += ["", "---", "", "# Full service details"]
+        for g in GROUPS:
+            for sid in g[3]:
+                s_ = SVC[sid]; d = SVCD[sid]
+                L += ["", f"## {s_['title']}", f"URL: {SITE}/services/{sid}/", "", s_["problem"], "", s_["approach"], "", f"Deliverable: {s_['deliverable']}",
+                      f"Typical timeline: {WEEKS[sid]}", f"Tech: {', '.join(s_['tags'])}", "", "Who it is for:"] + [f"- {w}" for w in d["who"]] + ["", "FAQ:"]
+                for q,a in d["faqs"]: L += [f"- Q: {q}", f"  A: {a}"]
+        L += ["", "# General FAQ"]
+        for g in DATA["faq"]:
+            L += ["", f"## {g['group']}"]
+            for it in g["items"]: L += [f"- Q: {it['q']}", f"  A: {strip_tags(it['a'])}"]
+    return "\n".join(L) + "\n"
+
 
 HTACCESS = r"""# Null Overflow — generated by _build/build.py. Edit there, not here.
 Options -Indexes
@@ -799,6 +855,9 @@ if __name__ == "__main__":
     urls = ["/","/work/","/services/"] + [f"/services/{sid}/" for g in GROUPS for sid in g[3]] + ["/lab/","/about/","/faq/","/contact/","/lab/blog/"] + [f'/lab/blog/{p["slug"]}/' for p in POSTS] + [f"/lab/{l[0]}/" for l in LABS]
     write_sitemap(urls)
     write("robots.txt", ROBOTS)
+    write("llms.txt", llms_txt())
+    write("llms-full.txt", llms_txt(full=True))
+    write(f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY)
     write(".htaccess", HTACCESS)
     if ASK: print("Open questions for Rudhvish (not on site):", *ASK, sep="\n - ")
     print("built")

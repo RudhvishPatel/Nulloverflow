@@ -1,190 +1,190 @@
 {
  "/": {
   "date": "2026-12-12",
-  "hash": "c9cb0b96756fccfc8e7b72360cf32eac2b99d627"
+  "hash": "f6797f523aca4f2d9f9971185db6209f25568a67"
  },
  "/about/": {
   "date": "2026-12-12",
-  "hash": "cee647cb8465bd187599fdc1f36b3e2f850d46b2"
+  "hash": "1cfeb1c82d380195f85ea83042a2b65651c8ff2e"
  },
  "/contact/": {
   "date": "2026-12-12",
-  "hash": "854948bbe0bb0c8ddece9f127f4d74684c82f3ff"
+  "hash": "b1ffd62746e181bc438b351660da598b8e6cbd1a"
  },
  "/faq/": {
   "date": "2026-12-12",
-  "hash": "deed4c2d821c1876248f7fb75a70975c76a10fd6"
+  "hash": "0c53db5e6826bf8bf58080bdfaed754ce1b6cdfb"
  },
  "/lab/": {
   "date": "2026-12-12",
-  "hash": "dcda7a6e7214d12b7d6b1b9ba54c4400da12f326"
+  "hash": "f728d06acd22f3e4f6285607dcca2ba94e5fe14c"
  },
  "/lab/01/": {
   "date": "2026-12-12",
-  "hash": "8fec4372ba8527801c12cfd2b99bd67053caefc7"
+  "hash": "fefba44573efccf57e503e32e132cedbb0621a56"
  },
  "/lab/02/": {
   "date": "2026-12-12",
-  "hash": "87e4f4e21a40498854db86a4faba1b4fc7e85ccf"
+  "hash": "d78038b3bdc85585dc2ebddbd1a3d9603ebd86b9"
  },
  "/lab/03/": {
   "date": "2026-12-12",
-  "hash": "25abd5252881dd32c2a548901555c1eda8570fbe"
+  "hash": "5f200c5aded4d73d1b050f50e506b8c07a37ece9"
  },
  "/lab/04/": {
   "date": "2026-12-12",
-  "hash": "2e9be06d5bfa9f2d3920416f7952ef18be3227b8"
+  "hash": "8bfe95dc2b46304b60d79ec19b35841844630163"
  },
  "/lab/05/": {
   "date": "2026-12-12",
-  "hash": "f6666acf5badc7545708eaab8262782c0c75a3de"
+  "hash": "6a51122adc12fe3ccfd13388b415997effa119f1"
  },
  "/lab/06/": {
   "date": "2026-12-12",
-  "hash": "3ae2d2703784e0ecde90f0f2bb100dc3304a238b"
+  "hash": "8309d8cfbb07e6d35a6dc4df46c83e8db4ebaca1"
  },
  "/lab/07/": {
   "date": "2026-12-12",
-  "hash": "cf85e6badebdb264c0bc8283172f5fd2c2778197"
+  "hash": "f8f942435916d00145699fd76389f5ab99de5060"
  },
  "/lab/08/": {
   "date": "2026-12-12",
-  "hash": "165a2c8697c34fc7a91f362e0fea5917dae7d03c"
+  "hash": "49b5dfbfaf5e097953fb005c50e16c571a9aefc4"
  },
  "/lab/09/": {
   "date": "2026-12-12",
-  "hash": "e497ca3dfdca113419eb6dcbf829e36d0f20df7c"
+  "hash": "0ecf2f2de32d28650d49761956998bf4b47da693"
  },
  "/lab/10/": {
   "date": "2026-12-12",
-  "hash": "99d357565c3f7c0780656297c59d7f2a81ea4f63"
+  "hash": "97744353319612feb2ecabe3b1a031da09867c83"
  },
  "/lab/11/": {
   "date": "2026-12-12",
-  "hash": "bfe1b87d322f711aa6b708a4edb65e84b4bb9519"
+  "hash": "d51d07bf8b0a35189c3af7b0959948f784b196c5"
  },
  "/lab/12/": {
   "date": "2026-12-12",
-  "hash": "d40c918cf1af69cebd8edb43c8d7bb76dc8f84fc"
+  "hash": "ab5ad8fa03779bdfda57f99a07d42acb76347e5e"
  },
  "/lab/blog/": {
   "date": "2026-12-12",
-  "hash": "e73118333bc31bfebd0b70fd6d60dd18e8985955"
+  "hash": "f4b405348f5024c97636d5784df8fe71ba458b34"
  },
  "/lab/blog/calibration-loops-for-genai/": {
   "date": "2026-12-12",
-  "hash": "919a3911ffaee98fc879a3f5d77cb8ee31f850f5"
+  "hash": "a9c59da1bebbe43c4c49c7a97fc8811b67d0c9c1"
  },
  "/lab/blog/embedding-drift-on-crt-time/": {
   "date": "2026-12-12",
-  "hash": "8c901b722958ae8acf293da10eca45a3341929ad"
+  "hash": "b29eca9bcf79388147acbcf4f11cc80088d4a4a6"
  },
  "/lab/blog/eval-harnesses-that-fit-in-a-terminal/": {
   "date": "2026-12-12",
-  "hash": "ee196879a96e8338a3f152bd7c705f6d0b5dfbd8"
+  "hash": "ed101c4d7fe218e2d371044854d40d9f686c0d53"
  },
  "/lab/blog/latency-budgets-as-product-copy/": {
   "date": "2026-12-12",
-  "hash": "5e5c22328938eca2be8629a2596bec975ef903cc"
+  "hash": "a6b629de0155b2bf5898f3bbfd614b69776498d7"
  },
  "/lab/blog/rag-that-respects-permissions/": {
   "date": "2026-12-12",
-  "hash": "320441a6915aaeb039742bf349f6a53b36ca7732"
+  "hash": "ae592071facc82a9418c3de2b66841dac21082c7"
  },
  "/lab/blog/tool-calling-without-the-circus/": {
   "date": "2026-12-12",
-  "hash": "aa62b65996853aee663dcaf71622b6231ccf9c77"
+  "hash": "b3d58883dea5687638eff6068c7b8db8bff8ef33"
  },
  "/lab/blog/what-a-theft-detection-pilot-measures/": {
   "date": "2026-12-12",
-  "hash": "65b1de58307ce90f78e4ccea3ea538e5fbb81015"
+  "hash": "1ed899bd5168b0e25d74eb3a9c789777e57d1abc"
  },
  "/services/": {
   "date": "2026-12-12",
-  "hash": "8f9088d92b826a68a1e8824a56f9c1e9b2fe6eb4"
+  "hash": "63ebba26f753d2cf4803ebcc728df74266f76860"
  },
  "/services/agents/": {
   "date": "2026-12-12",
-  "hash": "c9a69c2940f8fa44385641795706a83d59af9d94"
+  "hash": "447f2fa6eac1a8d737813f0e3e1a8a2f6de8e9bd"
  },
  "/services/ai-readiness/": {
   "date": "2026-12-12",
-  "hash": "59a303a0e445ddd250cedf72d4d7668ea7d0f5c7"
+  "hash": "9782ea43d3c22b19316464b9a6b3a28d1be480ea"
  },
  "/services/anomaly/": {
   "date": "2026-12-12",
-  "hash": "e70c795af6f0f61e86421ba29af8a8a911fc8602"
+  "hash": "18ba517f2632d63942d90c6d890db275e3b7da80"
  },
  "/services/applied-research/": {
   "date": "2026-12-12",
-  "hash": "6df7a170c82c500b1ad841cc42524febee5463d6"
+  "hash": "254317b924296ffe428626f296e098bb2ff14cf6"
  },
  "/services/cloud-devops/": {
   "date": "2026-12-12",
-  "hash": "166260eb1d20394015f07ca43dd785df18651d99"
+  "hash": "4c98e60166b4051ed20d7fca0f860f4825632f52"
  },
  "/services/cv-ocr/": {
   "date": "2026-12-12",
-  "hash": "69d0b9b53782fbfbb1d0ba57827b296346222b16"
+  "hash": "25eae8c8c4131043ae4f827d2dde7458b5972620"
  },
  "/services/data-platforms/": {
   "date": "2026-12-12",
-  "hash": "beb850033241886d8f09284630e076f550d1fc5a"
+  "hash": "72ed009705954f1dab1747934e8dd31fde896c1a"
  },
  "/services/digital-marketing-seo/": {
   "date": "2026-12-12",
-  "hash": "9d04a2065a3383e8578cb1cc7be25b33d7a5c7cf"
+  "hash": "190d5ec4193ae2b3182e9a08734f6964e47f653c"
  },
  "/services/documents/": {
   "date": "2026-12-12",
-  "hash": "bbaa31729b1b1d86667c7eb1b7d65e16090325a9"
+  "hash": "7f22ae8799a0f37942fbcedeafbbcbf338ade5f7"
  },
  "/services/llm-rag/": {
   "date": "2026-12-12",
-  "hash": "fca3ecd70cd7299cb46758c334c4fc918f02c67c"
+  "hash": "7b806d2ae4f7ac61a18c1245ca308a646d57e8f8"
  },
  "/services/llm-security/": {
   "date": "2026-12-12",
-  "hash": "dce5393893b3b06049d783b6486250d61cfe49a2"
+  "hash": "c1c55ba5e50e467a4c223783270449a45e4ec78a"
  },
  "/services/ml-engineering/": {
   "date": "2026-12-12",
-  "hash": "df20e1f7f5d67be2edd3a8deca18f9704f5bf18b"
+  "hash": "8618d893c468c666f07c838c8c74600f962d0469"
  },
  "/services/mobile-apps/": {
   "date": "2026-12-12",
-  "hash": "9f39391d22158cdc3b9d0e67eb0006fd15e4962c"
+  "hash": "0f924248c66d76d9f787ff4d3149fe4a48c8e2d8"
  },
  "/services/multilingual-chatbots/": {
   "date": "2026-12-12",
-  "hash": "bfd6f62bbdc93d0c9e3853daa63a894dc523338d"
+  "hash": "8b2f88b7697f23b318b76422a05b89681bfb7b66"
  },
  "/services/n8n/": {
   "date": "2026-12-12",
-  "hash": "fbda68f7fbdcf9747139121e4cbef00fdbc9beb6"
+  "hash": "e15fa4620ab3f8d8ebc3b8d0beb29393bbc4241a"
  },
  "/services/recs-forecasting/": {
   "date": "2026-12-12",
-  "hash": "5aed7e487e2008ff0da876ac940491de3ae4ce32"
+  "hash": "d502a45f5a6efd0fcb9b2809b2164afe8f22ff15"
  },
  "/services/theft-detection/": {
   "date": "2026-12-12",
-  "hash": "5597e55973c56d08b318cf6f79f400ae3b982df3"
+  "hash": "e6957ebffdfada8c547c1c1fa05d30b41d145182"
  },
  "/services/training-workshops/": {
   "date": "2026-12-12",
-  "hash": "2014ef1fab4082c5e6ac7efe8820329c1586d5b4"
+  "hash": "7e3219dca4a67908b6b54c1170e4f7b7c99823b7"
  },
  "/services/web-apps/": {
   "date": "2026-12-12",
-  "hash": "62f17e9267c44d5d03323cf153ef5090c2360523"
+  "hash": "05b70ec9487d7bfe21c50c557442b35062f3411e"
  },
  "/services/workflow-automation/": {
   "date": "2026-12-12",
-  "hash": "04fe210cca566106aeabbe14d26c108307c94b19"
+  "hash": "69ffd3ec4be0c7cd9c5e9e6959d48ac3f11c4071"
  },
  "/work/": {
   "date": "2026-12-12",
-  "hash": "6e6383406c523cd19b0a66083fbd59d98c5057e6"
+  "hash": "920a85b8b92592cbae309ce18bed8a848fdfa570"
  }
 }
