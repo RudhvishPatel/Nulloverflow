@@ -1,0 +1,78 @@
+{
+ "@context": "https://schema.org",
+ "@type": "ProfilePage",
+ "dateModified": "2026-12-09",
+ "mainEntity": {
+  "@type": "Person",
+  "@id": "https://null-overflow.com/about/#rudhvish",
+  "name": "Rudhvish Patel",
+  "url": "https://null-overflow.com/about/",
+  "image": "https://null-overflow.com/assets/img/rudhvish-formal.webp",
+  "jobTitle": "AI/ML Engineer (Technical Lead)",
+  "description": "Rudhvish Patel is an AI/ML Engineer and Technical Lead at IAP in Schaumburg, IL, building SAP Joule agents, private LLMs and AI automation. DePaul MS in AI, IEEE eScience 2025 author, founder of Null Overflow.",
+  "worksFor": [
+   {
+    "@type": "Organization",
+    "name": "Innovative Applications & Products (IAP)",
+    "url": "https://iaapinc.com/"
+   },
+   {
+    "@type": "Organization",
+    "name": "Null Overflow",
+    "url": "https://null-overflow.com/"
+   }
+  ],
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Schaumburg",
+   "addressRegion": "IL",
+   "addressCountry": "US"
+  },
+  "alumniOf": [
+   {
+    "@type": "CollegeOrUniversity",
+    "name": "DePaul University",
+    "url": "https://www.depaul.edu/"
+   },
+   {
+    "@type": "CollegeOrUniversity",
+    "name": "Gujarat Technological University"
+   }
+  ],
+  "hasCredential": [
+   {
+    "@type": "EducationalOccupationalCredential",
+    "name": "AWS Certified AI Practitioner"
+   },
+   {
+    "@type": "EducationalOccupationalCredential",
+    "name": "AWS Certified Cloud Practitioner"
+   },
+   {
+    "@type": "EducationalOccupationalCredential",
+    "name": "CompTIA Security+ (ce)"
+   },
+   {
+    "@type": "EducationalOccupationalCredential",
+    "name": "MS Computer Science (Artificial Intelligence), DePaul University"
+   }
+  ],
+  "knowsAbout": [
+   "Machine learning",
+   "Generative AI",
+   "Agentic AI",
+   "SAP Joule",
+   "SAP BTP",
+   "SAP Datasphere",
+   "SAP Analytics Cloud",
+   "Large language models",
+   "Retrieval-augmented generation",
+   "Computer vision",
+   "MLOps"
+  ],
+  "sameAs": [
+   "https://www.linkedin.com/in/rudhvish-patel",
+   "https://github.com/RudhvishPatel"
+  ]
+ }
+}
